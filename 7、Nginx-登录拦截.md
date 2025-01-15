@@ -5,7 +5,7 @@ IDSphere 统一认证平台支持 `Nginx` 代理的路径进行鉴权，针对�
 2. 不支持使用 `IP` 访问的应用。如：`127.0.0.1`、`localhost`、`192.168.1.10` 等。 
 3. 为确保安全不支持非 HTTPS 应用。
 # 认证流程
-![img.png](sso_example/img/nginx.jpg)
+![image](https://github.com/user-attachments/assets/8b5c7f44-55df-4f30-8a5a-77818ee46bbd)
 # 认证规则
 假设有A、B、C三个客户端应用都配置使用 Nginx 进行代理鉴权，鉴权规则如下：
 * 如果用户从未登录，当访问A、B、C三个客户端应用中的任何一个都将跳转至 IDSphere 统一认证平台登录界面。
