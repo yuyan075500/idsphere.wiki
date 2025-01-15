@@ -254,11 +254,11 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
     * 客户端 ID：在 IDSphere 统一认证平台 KubePi 站点详情中获取。
     * 客户端密钥：在 IDSphere 统一认证平台 KUbePI 站点详情中获取。<br><br>
     填写完成后点击【Save】并重启 Kubepi。<br><br>
-    **注意**：请确保 IDSphere 统一认证平台的访问站点 URL 配置正确。<br><br>
+    **注意**：请确保 IDSphere 统一认证平台的访问站点 URL 配置正确。
 ## Minio
 单点登录协议：OIDC
 1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 Minio 站点信息注册到 IDSphere 统一认证平台，配置如下所示：<br><br>
-![img.png](img/minio-site.jpg)<br><br>
+![image](https://github.com/user-attachments/assets/2809de69-6f93-41f3-843d-0040e5fd9e56)<br><br>
     * 站点名称：指定一个名称，便于用户区分。
     * 登录地址：Minio 控制台的登录地址。
     * SSO 认证：启用。
@@ -266,18 +266,17 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
     * 站点描述：描述信息。
     * 回调地址：Minio 的回调地址，默认为：`http[s]://<address>[:<port>]/oauth_callback`。<br><br>
 2. **Minio OIDC配置**：登录进 Minio 控制台，点击左侧【Identity】-【OpenID】-【Create Configuration】创建一个 OIDC 的提供商，如下图所示：<br><br>
-![img.png](img/minio-config1.jpg)<br><br>
+![image](https://github.com/user-attachments/assets/581224a7-527c-40db-be7e-3fa77ee3661b)<br><br>
     * Name：指定一个 OIDC 提供商的名称，建议是英文，经测试中文显示会有问题。
-    * Config URL：指定 OIDC 提供商（ IDSphere 统一认证平台）的配置地址，默认：`<externalUrl>/.well-known/openid-configuration`。
-    * Client ID：在 IDSphere 统一认证平台站点详情中获取。
-    * Client Secret：在 IDSphere 统一认证平台站点详情中获取。<br><br>
-    填写完成后点击【Save】并重启 Minio 即可生效。  
-
-   **注意**：默认使用 OIDC 单点登录到 Minio 的用户策略是 `readwrite`。
+    * Config URL：指定 OIDC 提供商（ IDSphere 统一认证平台）的配置地址，默认：`<IDSphere 统一认证平台访问地址>/.well-known/openid-configuration`。
+    * Client ID：在 IDSphere 统一认证平台 Minio 站点详情中获取。
+    * Client Secret：在 IDSphere 统一认证平台 Minio 站点详情中获取。<br><br>
+    填写完成后点击【Save】并重启 Minio 即可生效。<br><br>
+   **注意**：默认使用 OIDC 单点登录到 Minio 的用户策略是 `readwrite`，另外还需要确保 IDSphere 统一认证平台的访问站点 URL 配置正确。
 ## Gitlab
 单点登录协议：OIDC
 1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 GitLab 站点信息注册到 IDSphere 统一认证平台，配置如下所示：<br><br>
-   ![img.png](img/gitlab-site.jpg)<br><br>
+![image](https://github.com/user-attachments/assets/71678e86-d2f2-45bf-8a9d-7e0974b16a44)<br><br>
     * 站点名称：指定一个名称，便于用户区分。
     * 登录地址：GitLab 的登录地址。
     * SSO 认证：启用。
@@ -302,7 +301,7 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
          name: "openid_connect",
          scope: ["openid"],
          response_type: "code",
-         issuer: "<externalUrl>",
+         issuer: "<IDSphere 统一认证平台访问地址>",
          discovery: true,
          client_auth_method: "query",
          uid_field: "sub",
@@ -336,11 +335,11 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
     * args.client_auth_method：固定值 `query`。
     * args.uid_field：固定值 `sub`。
     * args.send_scope_to_token_endpoint：固定值 `false`。
-    * args.client_options.identifier：指定客户端的 ID，在 IDSphere 统一认证平台站点详情中获取。
-    * args.client_options.secret：指定客户端的密钥，在 IDSphere 统一认证平台站点详情中获取。
+    * args.client_options.identifier：指定客户端的 ID，在 IDSphere 统一认证平台 Gitlab 站点详情中获取。
+    * args.client_options.secret：指定客户端的密钥，在 IDSphere 统一认证平台 Gitlab 站点详情中获取。
     * args.client_options.redirect_uri：指定回调地址，默认为 `http[s]://<address>[:<port>]/users/auth/openid_connect/callback`。<br><br>
 
-**注意**：如果你 GitLab 中的用户来源于 LDAP，那么在配置的时候，需要将 `omniauth_auto_link_ldap_user` 设置为 `true`，这样当使用 OIDC 登录时，GitLab 会自动关联 LDAP 中的用户。
+    **注意**：如果你 GitLab 中的用户来源于 LDAP，那么在配置的时候，需要将 `omniauth_auto_link_ldap_user` 设置为 `true`，这样当使用 OIDC 登录时，GitLab 会自动关联 LDAP 中的用户。
 ## 华为云
 ## 阿里云
 ## 腾讯云
