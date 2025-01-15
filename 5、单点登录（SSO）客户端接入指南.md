@@ -385,8 +385,8 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
 ![image](https://github.com/user-attachments/assets/901924d4-fb0e-42fe-a09b-7203a491c4c0)<br><br>
    * SSO 功能状态：开启。
    * 元数据文件：这里需要上传 IDP元数据文件。
-   * 辅助域名：建议关闭。
-   IDP 的元数据文档可以访问 IDSphere 统一认证平台获取，地址为：
+   * 辅助域名：建议关闭。<br><br>
+   IDP 的元数据文档可以访问 IDSphere 统一认证平台获取，地址为：<br><br>
    ```shell
    <IDSphere 统一认证平台访问地址>/api/v1/sso/saml/metadata
    ```
