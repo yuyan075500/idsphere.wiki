@@ -52,3 +52,5 @@
 | accountId | 天翼云专属，账号 ID        |
 | userId | 天翼云专属，IAM 用户 ID        |
 | idpId | 天翼云专属，IDP（身份提供商）ID        |
+
+# 已测试接入的客户端列表
