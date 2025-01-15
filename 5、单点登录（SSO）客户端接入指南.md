@@ -58,7 +58,7 @@
 
 | 客户端名称      | 对接协议名称   | 参考文档                                                                                                |
 |:-----------|:---------|-----------------------------------------------------------------------------------------------------|
-| Grafana    | OAuth2.0 | [参考文档](##Grafana "Grafana")      |
+| Grafana    | OAuth2.0 | [参考文档](#Grafana)      |
 | Jenkins    | CAS3.0   | [参考文档](https://github.com/yuyan075500/idsphere/blob/main/deploy/sso_example/jenkins.md "参考文档")      |
 | Zabbix     | SAML2    | [参考文档](https://github.com/yuyan075500/idsphere/blob/main/deploy/sso_example/zabbix.md "参考文档")       |
 | 华为云        | SAML2    | [参考文档](https://github.com/yuyan075500/idsphere/blob/main/deploy/sso_example/huawei_cloud.md "参考文档") |
@@ -78,7 +78,6 @@
 如果你有其它第三方系统需要对接可以提交 [Issue](https://github.com/yuyan075500/idsphere/issues 'Issue')。
 ## Grafana
 单点登录协议：OAuth2.0
-### 配置方法
 1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 Grafana 站点信息注册到 IDSphere 统一认证平台，配置如下所示：<br><br>
 ![image](https://github.com/user-attachments/assets/d4dc8864-8ba8-404c-8dfa-229a4e11ed54)
     * 站点名称：指定一个名称，便于用户区分。
@@ -116,11 +115,11 @@
     client_secret = GXQzHtPSDAHIKRHuFHpSHarKQjDIIXmG
     # 固定值
     scopes = openid
-    # OAuth2 认证登录登录地址
+    # OAuth2 认证地址
     auth_url = <IDSphere 统一认证平台地址>/login
-    # OAuth2 认证获取 Token 接口
+    # OAuth2 获取 Token 接口
     token_url = <IDSphere 统一认证平台地址>/api/v1/sso/oauth/token
-    # OAuth2 认证获取用户信息接口
+    # OAuth2 获取用户信息接口
     api_url = <IDSphere 统一认证平台地址>/api/v1/sso/oauth/userinfo
     ```
 ## Jenkins
