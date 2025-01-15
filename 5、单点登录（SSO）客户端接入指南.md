@@ -159,7 +159,7 @@
    * SP entity ID：通常为 Zabbix 的访问地址，如：`http[s]://<address>[:<port>]`。
    * SP name ID format：固定值 `urn:oasis:names:tc:SAML:2.0:attrname-format:unspecified`。<br><br>
 其它选项按图示配置即可，也可以参考 [官方文档](https://www.zabbix.com/documentation/6.0/zh/manual/web_interface/frontend_sections/administration/authentication#advanced-settings "官方文档") 进行其它配置。<br><br>
-5. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 Zabbix 站点信息注册到 IDSphere 统一认证平台，配置如下所示：<br><br>
+5. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 Zabbix 站点信息注册到 IDSphere 统一认证平台，配置如下所示：
 ![1736907567295](https://github.com/user-attachments/assets/1b0c9de6-f764-4fc2-8c41-a943293acf1d)
    * 站点名称：指定一个名称，便于用户区分。
    * 登录地址：Zabbix 的登录地址。
@@ -170,7 +170,7 @@
    * SP 证书：将 `sp.crt` 文件内容粘贴到此处。
 ## Jumpserver
 单点登录协议：OAuth2.0
-1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 JumpServer 站点信息注册到 IDSphere 统一认证平台，配置如下所示：<br><br>
+1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 JumpServer 站点信息注册到 IDSphere 统一认证平台，配置如下所示：
 ![image](https://github.com/user-attachments/assets/2aeb4730-b4b4-4d39-b878-c9e67dd1f67c)
     * 站点名称：指定一个名称，便于用户区分。
     * 登录地址：JumpServer 的登录地址。
@@ -197,7 +197,7 @@
    * 用户属于映射：平台返回的字段有：`name`、`email`、`username`、`phone_number` 可根据实际需要填写。
 ## Jira
 单点登录协议：OAuth2。
-1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 Jira 站点信息注册到 IDSphere 统一认证平台，配置如下所示：<br><br>
+1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 Jira 站点信息注册到 IDSphere 统一认证平台，配置如下所示：
 ![image](https://github.com/user-attachments/assets/5a45d15b-f0f6-4f69-b5dd-dfa3b9475002)
    * 站点名称：指定一个名称，便于用户区分。
    * 登录地址：Jira 的登录地址。
@@ -238,7 +238,7 @@
 Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 即可。
 ## KubePi
 单点登录协议：OIDC
-1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 Kubepi 站点信息注册到 IDSphere 统一认证平台，配置如下所示：<br><br>
+1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 Kubepi 站点信息注册到 IDSphere 统一认证平台，配置如下所示：
 ![image](https://github.com/user-attachments/assets/50bdc024-1c59-493e-b36f-dcd190bb354c)
     * 站点名称：指定一个名称，便于用户区分。
     * 登录地址：Kubepi 控制台的登录地址。
@@ -256,7 +256,7 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
     **注意**：请确保 IDSphere 统一认证平台的访问站点 URL 配置正确。
 ## Minio
 单点登录协议：OIDC
-1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 Minio 站点信息注册到 IDSphere 统一认证平台，配置如下所示：<br><br>
+1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 Minio 站点信息注册到 IDSphere 统一认证平台，配置如下所示：
 ![image](https://github.com/user-attachments/assets/2809de69-6f93-41f3-843d-0040e5fd9e56)
     * 站点名称：指定一个名称，便于用户区分。
     * 登录地址：Minio 控制台的登录地址。
@@ -274,7 +274,7 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
    **注意**：默认使用 OIDC 单点登录到 Minio 的用户策略是 `readwrite`，另外还需要确保 IDSphere 统一认证平台的访问站点 URL 配置正确。
 ## Gitlab
 单点登录协议：OIDC
-1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 GitLab 站点信息注册到 IDSphere 统一认证平台，配置如下所示：<br><br>
+1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 GitLab 站点信息注册到 IDSphere 统一认证平台，配置如下所示：
 ![image](https://github.com/user-attachments/assets/71678e86-d2f2-45bf-8a9d-7e0974b16a44)
     * 站点名称：指定一个名称，便于用户区分。
     * 登录地址：GitLab 的登录地址。
@@ -362,7 +362,7 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
 
    **注意**：由于身份提供商的类型是 IAM 用户 SSO，所以需要创建一个 IAM 实体用户，否则无法登录。
 
-4. **站点注册**：登录到平台，点击【资产管理】-【站点管理】-【新增】将华为云站点信息注册到平台，配置如下所示：<br><br>
+4. **站点注册**：登录到平台，点击【资产管理】-【站点管理】-【新增】将华为云站点信息注册到平台，配置如下所示：
 ![image](https://github.com/user-attachments/assets/753ac9b6-0479-401a-9fb4-c991d8fdb77e)
    * 站点名称：指定一个名称，便于用户区分。
    * 登录地址：华为云的登录地址，与华为云身份提供商配置界面保持一致。
@@ -390,8 +390,8 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
 4. **获取账号域名**：点击【设置】-【账号域名】获取，如下所示：<br><br>
 ![img.png](img/aliyun-domain.jpg)<br><br>
 请保存域名，后续在 IDSphere 统一认证平台注册站点时需要使用。<br><br>
-5. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将阿里云站点信息注册到 IDSphere 统一认证平台，如下所示：<br><br>
-![img.png](img/aliyun-site.jpg)<br><br>
+5. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将阿里云站点信息注册到 IDSphere 统一认证平台，如下所示：
+![img.png](img/aliyun-site.jpg)
    * 站点名称：指定一个名称，便于用户区分。
    * 登录地址：填写从`第3步`中获取的登录地址。
    * SSO 认证：启用。
@@ -411,8 +411,8 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
    * SAML 服务提供商元数据 URL：将此 URL 复制并保存，在 IDSphere 统一认证平台注册站点时需要使用。
    * 身份提供商元数据文档：IDP 的元数据文件可以访问 IDSphere 统一认证平台 `<externalUrl>/api/v1/sso/saml/metadata` 获取，将网页中的内容以`xml` 格式保存到本地并上传即可。<br><br>
 2. **创建 CAM子用户**：接上步，进入【用户列表】-【新建用户】，确保用户名与平台中用户的 `username` 保持一至。当启用 SSO 后，所有子用户都无法通过账号密码方式登录腾讯云控制台，都将统一跳转至 IDP 认证。<br><br>
-3. **站点注册**：登录到平台，点击【资产管理】-【站点管理】-【新增】将腾讯云站点信息注册到 IDSphere 统一认证平台，配置如下所示：<br><br>
-![img.png](img/tencent-site.jpg)<br><br>
+3. **站点注册**：登录到平台，点击【资产管理】-【站点管理】-【新增】将腾讯云站点信息注册到 IDSphere 统一认证平台，配置如下所示：
+![img.png](img/tencent-site.jpg)
    * 站点名称：指定一个名称，便于用户区分。
    * 登录地址：腾讯的登录地址，默认为：`https://cloud.tencent.com/login/subAccount/<您的账号ID>?type=subAccount`。
    * SSO 认证：启用。
@@ -437,8 +437,8 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
 4. **创建 IAM 账号**：点击【用户】-【创建用户】，如下所示：<br><br>
 ![img.png](img/ctyun-3.jpg)<br><br>
    按要求填写用户信息，完成创建即可，需要注意的是用户名称和 IDSphere 统一认证平台中的用户姓名需要对应。<br><br>
-5. **站点注册**：登录到平台，点击【资产管理】-【站点管理】-【新增】将天翼云站点信息注册到平台，配置如下所示：<br><br>
-![img.png](img/ctyun-site.jpg)<br><br>
+5. **站点注册**：登录到平台，点击【资产管理】-【站点管理】-【新增】将天翼云站点信息注册到平台，配置如下所示：
+![img.png](img/ctyun-site.jpg)
    * 站点名称：指定一个名称，便于用户区分。
    * 登录地址：天翼云的登录地址，该地址从`第2步`获取。
    * SSO 认证：启用。
