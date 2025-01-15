@@ -1,4 +1,4 @@
-# Nginx 代理鉴权
+# 功能介绍
 IDSphere 统一认证平台支持 `Nginx` 代理的路径进行鉴权，针对像 Kibana Dashboard、Consul Server UI 等不需要登录就能访问的应用，确保安全性，就可以使用 Nginx 作为代理，并通过 IDSphere 统一认证平台鉴权后认证才能访问到应用。<br><br>
 由于该功能是基于 `Cookie` 技术实现，所以在使用上有一定限制，对客户端应用要求如下：
 1. 应用的所在域必须与 IDSphere 统一认证平台域一致，假如 IDSphere 统一认证平台的访问域为：`test.idsphere.cn`，则应用的所在域必须为`*.idsphere.cn`。
