@@ -340,6 +340,110 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
 
     **注意**：如果你 GitLab 中的用户来源于 LDAP，那么在配置的时候，需要将 `omniauth_auto_link_ldap_user` 设置为 `true`，这样当使用 OIDC 登录时，GitLab 会自动关联 LDAP 中的用户。
 ## 华为云
+单点登录协议：SAML2
+1. **创建身份提供商**：登录华为云，进入【统一身份认证】-【身份提供商】-【创建身份提供商】如下所示：<br><br>
+![image](https://github.com/user-attachments/assets/f46e85e7-3025-43bc-a758-7a9ab701b50a)<br><br>
+   * 名称：指定一个名称，便于区分。
+   * 协议：选择 `SAML`。
+   * 类型：建议使用 `IAM用户SSO`，需要创建一个 IAM 实体用户。
+   * 状态：启用。<br><br>
+2. **身份提供商配置**：创建完身份提供商后点击【修改】进行配置，如下所示：<br><br>
+![image](https://github.com/user-attachments/assets/a5e6e402-dcff-4fb2-af10-d7a121c44ff6)<br><br>
+   IDP的元数据文件可以访问 IDSphere 统一认证平台获取，地址为：`<IDSphere 统一认证平台访问地址>/api/v1/sso/saml/metadata`，将网页中的内容保存至 `xml` 格式的文件中上传即可，另外还需要保存登录地址，后续在平台注册站点时使用。<br><br>
+   **注意**：请确保 IDSphere 统一认证平台的访问站点 URL 配置正确。<br><br>
+3. **创建IAM用户**：进入【统一身份认证】-【用户】-【创建用户】，如下图所示：<br><br>
+![image](https://github.com/user-attachments/assets/dee1fcde-81bb-431b-b248-11d13107107b)<br><br>
+   * 用户名：登录用户名，与平台中用户的名保持一至。
+   * 外部身份 ID：与用户名保持一致。  
+
+   **注意**：由于身份提供商的类型是 IAM 用户 SSO，所以需要创建一个 IAM 实体用户，否则无法登录。<br><br>
+
+4. **站点注册**：登录到平台，点击【资产管理】-【站点管理】-【新增】将华为云站点信息注册到平台，配置如下所示：<br><br>
+![image](https://github.com/user-attachments/assets/753ac9b6-0479-401a-9fb4-c991d8fdb77e)<br><br>
+   * 站点名称：指定一个名称，便于用户区分。
+   * 登录地址：华为云的登录地址，与华为云身份提供商配置界面保持一致。
+   * SSO 认证：启用。
+   * 认证类型：选择 `SAML2`。
+   * 站点描述：描述信息。
+   * SP Metadata URL：填写 [华为云元数据访问地址](https://auth.huaweicloud.com/authui/saml/metadata.xml "华为云元数据访问地址") 相关信息，点击【获取】按钮自动从华为云元数据中加载 `SP EntityID` 和 `SP 证书` 相关信息。<br><br>
+5. **站点修改**：登录到 IDSphere 统一认证平台数据库，在 `site` 表中找到刚注册的站点信息，需要修改 `domain_id`、`redirect_url` 和 `idp_name` 这三个字段。<br><br>
+   * domain_id：与华为云身份提供商配置界面的登录连接中的 `domain_id` 保持一致。
+   * redirect_url：用户登录成功后的跳转地址，如：`https://console.huaweicloud.com/console/?region=cn-east-3` 。
+   * idp_name：与华为云创建的身份提供商名称保持一致。
 ## 阿里云
+单点登录协议：SAML2
+1. **获取阿里云元数据**：登录阿里云，进入【RAM访问控制】台，进入【用户SSO】管理。<br><br>
+![img.png](img/aliyun-metadata.jpg)<br><br>
+保存 SAML 服务提供商元数据 URL 地址，后续在 IDSphere 统一认证平台注册站点时需要使用。<br><br>
+2. **创建身份提供商**：点击SSO登录设置右边的【编辑】按钮，如下图所示：<br><br>
+![img.png](img/aliyun-sso-config.jpg)<br><br>
+   * SSO 功能状态：开启。
+   * 元数据文件：这里需要上传 IDP元数据文件， IDP 的元数据文件可以访问 IDSphere 统一认证平台获取，地址为：`<externalUrl>/api/v1/sso/saml/metadata`。
+   * 辅助域名：建议关闭。<br><br>
+3. **获取登录地址**：点击【概览】，如下图所示：<br><br>
+![img.png](img/aliyun-login-url.jpg)<br><br>
+请保存登录地址，后续在 IDSphere 统一认证平台注册站点时需要使用。<br><br>
+4. **获取账号域名**：点击【设置】-【账号域名】获取，如下所示：<br><br>
+![img.png](img/aliyun-domain.jpg)<br><br>
+请保存域名，后续在 IDSphere 统一认证平台注册站点时需要使用。<br><br>
+5. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将阿里云站点信息注册到 IDSphere 统一认证平台，如下所示：<br><br>
+![img.png](img/aliyun-site.jpg)<br><br>
+   * 站点名称：指定一个名称，便于用户区分。
+   * 登录地址：填写从`第3步`中获取的登录地址。
+   * SSO 认证：启用。
+   * 认证类型：选择 `SAML2`。
+   * 站点描述：描述信息。
+   * SP Metadata URL：填写从`第1步`中获取的地址，点击【获取】可以自动从阿里云元数据中加载 `SP EntityID` 和 `SP 证书` 相关信息。<br><br>
+6. **创建RAM用户**：需要确保阿里云 RAM 用户名部分和 IDSphere 统一认证平台中用户的 `username` 保持一致，所有 IDSphere 统一认证平台中需要登录到阿里云的账号都需要创建一个与之对应的阿里云 RAM 实体用户。<br><br>
+7. **站点修改**：登录到 IDSphere 统一认证平台的 `MySQL` 数据库中，在 `site` 表中找到刚注册的站点信息，将字段 `domain_id` 的值修改为从`第4步`中获取的域名。<br><br>
+8. **登录测试**：在浏览器打开从`第3步`中获取的登录地址，然后点击【使用企业账号登录】即可，如下图所示：<br><br>
+![img.png](img/aliyun-login.jpg)
 ## 腾讯云
+单点登录协议：SAML2
+1. **创建身份提供商**：登录腾讯云，进入【访问管理】-【身份提供商】-【用户SSO】，SSO 登录默认是未开启，点击右边的【编辑】开启 SSO，如下图所示：<br><br>
+![img.png](img/tencent-config2.jpg)<br><br>
+   * 用户 SSO：启用。
+   * SSO 协议：`SAML`。
+   * SAML 服务提供商元数据 URL：将此 URL 复制并保存，在 IDSphere 统一认证平台注册站点时需要使用。
+   * 身份提供商元数据文档：IDP 的元数据文件可以访问 IDSphere 统一认证平台 `<externalUrl>/api/v1/sso/saml/metadata` 获取，将网页中的内容以`xml` 格式保存到本地并上传即可。<br><br>
+2. **创建 CAM子用户**：接上步，进入【用户列表】-【新建用户】，确保用户名与平台中用户的 `username` 保持一至。当启用 SSO 后，所有子用户都无法通过账号密码方式登录腾讯云控制台，都将统一跳转至 IDP 认证。<br><br>
+3. **站点注册**：登录到平台，点击【资产管理】-【站点管理】-【新增】将腾讯云站点信息注册到 IDSphere 统一认证平台，配置如下所示：<br><br>
+![img.png](img/tencent-site.jpg)<br><br>
+   * 站点名称：指定一个名称，便于用户区分。
+   * 登录地址：腾讯的登录地址，默认为：`https://cloud.tencent.com/login/subAccount/<您的账号ID>?type=subAccount`。
+   * SSO 认证：启用。
+   * 认证类型：选择 `SAML2`。
+   * 站点描述：描述信息。
+   * SP Metadata URL：填写`第1步`中 SAML 服务提供商元数据 URL，点击【获取】可以自动从腾讯云元数据中加载 `SP EntityID` 和 `SP 证书` 相关信息。
 ## 天翼云
+单点登录协议：SAML2
+1. **创建身份提供商**：登录天翼云，进入【统一身份认证】-【身份提供商管理】-【创建身份提供商】如下所示：<br><br>
+![img.png](img/ctyun.jpg)<br><br>
+   * 协议：选择`SAML`。
+   * 类型：建议使用 `IAM用户SSO`，需要创建 IAM 实体用户。
+   * 名称：指定一个名称，便于用户区分。
+   * 描述：描述信息。
+   * 元数据文档：IDP的元数据文件可以访问 IDSphere 统一认证平台获取，地址为：`<externalUrl>/api/v1/sso/saml/metadata`。<br><br>
+2. **获取身份提供商 ID**：创建完身份提供商后点击【查看】，如下所示：<br><br>
+![img.png](img/ctyun-1.jpg)<br><br>
+   上图中的 `ID` 就是身份提供商 ID，需要将该 ID 和登录链接保存下来，后续在注册站点时需要使用。<br><br>
+3. **获取账号 ID**：点击【概览】，如下图所示：<br><br>
+![img.png](img/ctyun-2.jpg)<br><br>
+   箭头所指的 ID 就是账号 ID，需要将该 ID 保存下来，后续在注册站点时需要使用。<br><br>
+4. **创建 IAM 账号**：点击【用户】-【创建用户】，如下所示：<br><br>
+![img.png](img/ctyun-3.jpg)<br><br>
+   按要求填写用户信息，完成创建即可，需要注意的是用户名称和 IDSphere 统一认证平台中的用户姓名需要对应。<br><br>
+5. **站点注册**：登录到平台，点击【资产管理】-【站点管理】-【新增】将天翼云站点信息注册到平台，配置如下所示：<br><br>
+![img.png](img/ctyun-site.jpg)<br><br>
+   * 站点名称：指定一个名称，便于用户区分。
+   * 登录地址：天翼云的登录地址，该地址从`第2步`获取。
+   * SSO 认证：启用。
+   * 认证类型：选择 `SAML2`。
+   * 站点描述：描述信息。
+   * SP Metadata URL：填写 [天翼云元数据访问地址](https://iam.ctyun.cn/files/ctyun-federation-sp-%E7%94%9F%E4%BA%A7%E7%8E%AF%E5%A2%83.xml "天翼云元数据访问地址")相关信息，由于无法自动从天翼云元数据中加载`SP EntityID`和`SP 证书`相关信息，所以需要手动填写。<br><br>
+6. **站点修改**：登录到 IDSphere 统一认证平台数据库，在 `site` 表中找到刚注册的站点信息，需要修改 `domain_id` 和 `idp_name` 这两个字段。<br><br>
+   * domain_id：对应`第3步`获取的账号 ID。
+   * idp_name：对应`第2步`获取的身份提供商 ID。<br><br>
+7. **用户绑定**：在 IDSphere 统一认证平台中找到对应的用户信息，点击【编辑】，如下图所示：<br><br>
+![img.png](img/ctyun-4.jpg)<br><br>
+   需要将天翼云对应 IAM 账号 ID和 IDSphere 统一认证平台的账号进行一个绑定，使用的就是`第4步`创建的 IAM 账号 ID，该 ID 在创建完用户后可以在账号列表中获取。
