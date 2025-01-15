@@ -349,7 +349,11 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
    * 状态：启用。<br><br>
 2. **身份提供商配置**：创建完身份提供商后点击【修改】进行配置，如下所示：<br><br>
 ![image](https://github.com/user-attachments/assets/a5e6e402-dcff-4fb2-af10-d7a121c44ff6)<br><br>
-   IDP的元数据文件可以访问 IDSphere 统一认证平台获取，地址为：`<IDSphere 统一认证平台访问地址>/api/v1/sso/saml/metadata`，将网页中的内容保存至 `xml` 格式的文件中上传即可，另外还需要保存登录地址，后续在平台注册站点时使用。<br><br>
+   IDP的元数据文件可以访问 IDSphere 统一认证平台获取，地址为：
+   ```
+   <IDSphere 统一认证平台访问地址>/api/v1/sso/saml/metadata
+   ```
+   需要将网页中的内容保存至 `xml` 格式的文件中上传即可，另外还需要保存登录地址，后续在平台注册站点时使用。<br><br>
    **注意**：请确保 IDSphere 统一认证平台的访问站点 URL 配置正确。<br><br>
 3. **创建IAM用户**：进入【统一身份认证】-【用户】-【创建用户】，如下图所示：<br><br>
 ![image](https://github.com/user-attachments/assets/dee1fcde-81bb-431b-b248-11d13107107b)<br><br>
@@ -423,13 +427,13 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
    * 类型：建议使用 `IAM用户SSO`，需要创建 IAM 实体用户。
    * 名称：指定一个名称，便于用户区分。
    * 描述：描述信息。
-   * 元数据文档：IDP的元数据文件可以访问 IDSphere 统一认证平台获取，地址为：`<externalUrl>/api/v1/sso/saml/metadata`。<br><br>
+   * 元数据文档：IDP的元数据文件可以访问 IDSphere 统一认证平台获取，地址为：`<externalUrl>/api/v1/sso/saml/metadata`。
 2. **获取身份提供商 ID**：创建完身份提供商后点击【查看】，如下所示：<br><br>
 ![img.png](img/ctyun-1.jpg)<br><br>
-   上图中的 `ID` 就是身份提供商 ID，需要将该 ID 和登录链接保存下来，后续在注册站点时需要使用。<br><br>
+   上图中的 `ID` 就是身份提供商 ID，需要将该 ID 和登录链接保存下来，后续在注册站点时需要使用。
 3. **获取账号 ID**：点击【概览】，如下图所示：<br><br>
 ![img.png](img/ctyun-2.jpg)<br><br>
-   箭头所指的 ID 就是账号 ID，需要将该 ID 保存下来，后续在注册站点时需要使用。<br><br>
+   箭头所指的 ID 就是账号 ID，需要将该 ID 保存下来，后续在注册站点时需要使用。
 4. **创建 IAM 账号**：点击【用户】-【创建用户】，如下所示：<br><br>
 ![img.png](img/ctyun-3.jpg)<br><br>
    按要求填写用户信息，完成创建即可，需要注意的是用户名称和 IDSphere 统一认证平台中的用户姓名需要对应。<br><br>
