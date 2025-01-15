@@ -160,7 +160,7 @@
    * SP name ID format：固定值 `urn:oasis:names:tc:SAML:2.0:attrname-format:unspecified`。<br><br>
 其它选项按图示配置即可，也可以参考 [官方文档](https://www.zabbix.com/documentation/6.0/zh/manual/web_interface/frontend_sections/administration/authentication#advanced-settings "官方文档") 进行其它配置。<br><br>
 5. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 Zabbix 站点信息注册到 IDSphere 统一认证平台，配置如下所示：<br><br>
-![1736907567295](https://github.com/user-attachments/assets/1b0c9de6-f764-4fc2-8c41-a943293acf1d)<br><br>
+![1736907567295](https://github.com/user-attachments/assets/1b0c9de6-f764-4fc2-8c41-a943293acf1d)
    * 站点名称：指定一个名称，便于用户区分。
    * 登录地址：Zabbix 的登录地址。
    * SSO 认证：启用。
@@ -171,7 +171,7 @@
 ## Jumpserver
 单点登录协议：OAuth2.0
 1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 JumpServer 站点信息注册到 IDSphere 统一认证平台，配置如下所示：<br><br>
-![image](https://github.com/user-attachments/assets/2aeb4730-b4b4-4d39-b878-c9e67dd1f67c)<br><br>
+![image](https://github.com/user-attachments/assets/2aeb4730-b4b4-4d39-b878-c9e67dd1f67c)
     * 站点名称：指定一个名称，便于用户区分。
     * 登录地址：JumpServer 的登录地址。
     * SSO 认证：启用。
@@ -198,7 +198,7 @@
 ## Jira
 单点登录协议：OAuth2。
 1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 Jira 站点信息注册到 IDSphere 统一认证平台，配置如下所示：<br><br>
-![image](https://github.com/user-attachments/assets/5a45d15b-f0f6-4f69-b5dd-dfa3b9475002)<br><br>
+![image](https://github.com/user-attachments/assets/5a45d15b-f0f6-4f69-b5dd-dfa3b9475002)
    * 站点名称：指定一个名称，便于用户区分。
    * 登录地址：Jira 的登录地址。
    * SSO 认证：启用。
@@ -239,7 +239,7 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
 ## KubePi
 单点登录协议：OIDC
 1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 Kubepi 站点信息注册到 IDSphere 统一认证平台，配置如下所示：<br><br>
-![image](https://github.com/user-attachments/assets/50bdc024-1c59-493e-b36f-dcd190bb354c)<br><br>
+![image](https://github.com/user-attachments/assets/50bdc024-1c59-493e-b36f-dcd190bb354c)
     * 站点名称：指定一个名称，便于用户区分。
     * 登录地址：Kubepi 控制台的登录地址。
     * SSO 认证：启用。
@@ -257,7 +257,7 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
 ## Minio
 单点登录协议：OIDC
 1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 Minio 站点信息注册到 IDSphere 统一认证平台，配置如下所示：<br><br>
-![image](https://github.com/user-attachments/assets/2809de69-6f93-41f3-843d-0040e5fd9e56)<br><br>
+![image](https://github.com/user-attachments/assets/2809de69-6f93-41f3-843d-0040e5fd9e56)
     * 站点名称：指定一个名称，便于用户区分。
     * 登录地址：Minio 控制台的登录地址。
     * SSO 认证：启用。
@@ -275,7 +275,7 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
 ## Gitlab
 单点登录协议：OIDC
 1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 GitLab 站点信息注册到 IDSphere 统一认证平台，配置如下所示：<br><br>
-![image](https://github.com/user-attachments/assets/71678e86-d2f2-45bf-8a9d-7e0974b16a44)<br><br>
+![image](https://github.com/user-attachments/assets/71678e86-d2f2-45bf-8a9d-7e0974b16a44)
     * 站点名称：指定一个名称，便于用户区分。
     * 登录地址：GitLab 的登录地址。
     * SSO 认证：启用。
@@ -363,7 +363,7 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
    **注意**：由于身份提供商的类型是 IAM 用户 SSO，所以需要创建一个 IAM 实体用户，否则无法登录。
 
 4. **站点注册**：登录到平台，点击【资产管理】-【站点管理】-【新增】将华为云站点信息注册到平台，配置如下所示：<br><br>
-![image](https://github.com/user-attachments/assets/753ac9b6-0479-401a-9fb4-c991d8fdb77e)<br><br>
+![image](https://github.com/user-attachments/assets/753ac9b6-0479-401a-9fb4-c991d8fdb77e)
    * 站点名称：指定一个名称，便于用户区分。
    * 登录地址：华为云的登录地址，与华为云身份提供商配置界面保持一致。
    * SSO 认证：启用。
