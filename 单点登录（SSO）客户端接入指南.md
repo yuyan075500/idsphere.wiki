@@ -75,4 +75,4 @@
 | 禅道         |          | 待测试                                                                                                 |
 | AWS        |          | 待测试                                                                                                 |
 
-如果你有其它第三方系统需要对接可以提交 `Issue`。
+如果你有其它第三方系统需要对接可以提交 [Issue](https://github.com/yuyan075500/idsphere/issues 'Issue')。
