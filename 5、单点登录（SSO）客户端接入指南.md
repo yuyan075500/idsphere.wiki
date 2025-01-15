@@ -346,21 +346,21 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
    * 名称：指定一个名称，便于区分。
    * 协议：选择 `SAML`。
    * 类型：建议使用 `IAM用户SSO`，需要创建一个 IAM 实体用户。
-   * 状态：启用。<br><br>
+   * 状态：启用。
 2. **身份提供商配置**：创建完身份提供商后点击【修改】进行配置，如下所示：<br><br>
 ![image](https://github.com/user-attachments/assets/a5e6e402-dcff-4fb2-af10-d7a121c44ff6)<br><br>
-   IDP的元数据文件可以访问 IDSphere 统一认证平台获取，地址为：
-   ```
+   IDP 的元数据文件可以访问 IDSphere 统一认证平台获取，地址为：
+   ```shell
    <IDSphere 统一认证平台访问地址>/api/v1/sso/saml/metadata
    ```
-   需要将网页中的内容保存至 `xml` 格式的文件中上传即可，另外还需要保存登录地址，后续在平台注册站点时使用。<br><br>
-   **注意**：请确保 IDSphere 统一认证平台的访问站点 URL 配置正确。<br><br>
+   需要将IDP 的元数据文件保存至 `xml` 格式的文件中上传即可，另外还需要保存登录地址，后续在平台注册站点时使用。<br><br>
+   **注意**：请确保 IDSphere 统一认证平台的访问站点 URL 配置正确。
 3. **创建IAM用户**：进入【统一身份认证】-【用户】-【创建用户】，如下图所示：<br><br>
-![image](https://github.com/user-attachments/assets/dee1fcde-81bb-431b-b248-11d13107107b)<br><br>
+![image](https://github.com/user-attachments/assets/dee1fcde-81bb-431b-b248-11d13107107b)
    * 用户名：登录用户名，与平台中用户的名保持一至。
    * 外部身份 ID：与用户名保持一致。  
 
-   **注意**：由于身份提供商的类型是 IAM 用户 SSO，所以需要创建一个 IAM 实体用户，否则无法登录。<br><br>
+   **注意**：由于身份提供商的类型是 IAM 用户 SSO，所以需要创建一个 IAM 实体用户，否则无法登录。
 
 4. **站点注册**：登录到平台，点击【资产管理】-【站点管理】-【新增】将华为云站点信息注册到平台，配置如下所示：<br><br>
 ![image](https://github.com/user-attachments/assets/753ac9b6-0479-401a-9fb4-c991d8fdb77e)<br><br>
