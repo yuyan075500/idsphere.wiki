@@ -143,10 +143,32 @@
    * Full Name Attribute：更改为 `name`。
    * Email Attribute：更改为 `email`。
 
-**注意**：
-   * 请注意红色框中的配置项，确保配置正确。
-   * 如果 IDSphere 统一认证平台的用户登录到 Jenkins 后，用户姓名显示为乱码，引起该问题有可能是 Jenkins 在启动时 `JAVA_OPTS` 要指定使用 `UTF-8` 编码。
+**注意**：如果 IDSphere 统一认证平台的用户登录到 Jenkins 后，用户姓名显示为乱码，引起该问题有可能是 Jenkins 在启动时 `JAVA_OPTS` 要指定使用 `UTF-8` 编码。
 ## Zabbix
+单点登录协议：SAML2
+1. **创建密钥和证书**：此证书和密码用于 Zabbix，可以使用 [在线生成工具](https://www.qvdv.net/tools/qvdv-csrpfx.html "在线生成工具")创建。建议证书有效期设置为10年，不设置密码，创建完成后需要下载 CRT 证书和私钥并按以下名称命名：<br><br>
+   * sp.key：私钥。
+   * sp.crt：证书。<br><br>
+2. **获取 IDP 证书**：IDP 的证书在 IDSphere 统一认证平台的【系统设置】-【系统配置】-【密钥证书管理】中获取，需要将此证书保存为 `idp.crt` 文件。<br><br>
+3. **上传密钥和证书**：将 `sp.key`、`sp.crt`、`idp.crt` 上传到 Zabbix 站点部署的 `ui/conf/certs/` 目录下，如果 `zabbix.conf.php` 中指定了自定义路径，那么就上传到指定的路径。<br><br>
+4. **Zabbix 单点登录配置**：登录到 Zabbix，进入【认证】配置界面，如下图所示：<br><br>
+![image](https://github.com/user-attachments/assets/4bf24bc7-f1d2-4087-971b-d7241d9039f0)<br><br>
+   * 启用 SAML 身份验证：选中复选框以启用 SAML 身份验证。
+   * IDP 实体 ID：IDP 的唯一标识符，此处为 `<IDSphere 统一认证平台访问地址>`。
+   * SSO 服务 URL：用户登录时被重定向到的 URL，此处为：`<IDSphere 统一认证平台访问地址>/login`。
+   * Username attribute：固定值 `username`。
+   * SP entity ID：通常为 Zabbix 的访问地址，如：`http[s]://<address>[:<port>]`。
+   * SP name ID format：固定值 `urn:oasis:names:tc:SAML:2.0:attrname-format:unspecified`。<br><br>
+其它选项按图示配置即可，也可以参考 [官方文档](https://www.zabbix.com/documentation/6.0/zh/manual/web_interface/frontend_sections/administration/authentication#advanced-settings "官方文档") 进行其它配置。<br><br>
+5. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 Zabbix 站点信息注册到 IDSphere 统一认证平台，配置如下所示：<br><br>
+![image](https://github.com/user-attachments/assets/cda54be8-1545-4c8d-832a-9c17a6583afd)<br><br>
+   * 站点名称：指定一个名称，便于用户区分。
+   * 登录地址：Zabbix 的登录地址。
+   * SSO 认证：启用。
+   * 认证类型：选择 `SAML2`。
+   * 站点描述：描述信息。
+   * SP EntityID：Zabbix的SP EntityID，与 Zabbix【认证】配置界面中的保持一致。
+   * SP 证书：将 `sp.crt` 文件内容粘贴到此处。
 ## Jumpserver
 ## Jira
 ## Confluence
