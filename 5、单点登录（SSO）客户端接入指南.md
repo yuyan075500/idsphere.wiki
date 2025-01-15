@@ -116,14 +116,13 @@
     # 固定值
     scopes = openid
     # OAuth2 认证地址
-    auth_url = <IDSphere 统一认证平台地址>/login
+    auth_url = <IDSphere 统一认证平台访问地址>/login
     # OAuth2 获取 Token 接口
-    token_url = <IDSphere 统一认证平台地址>/api/v1/sso/oauth/token
+    token_url = <IDSphere 统一认证平台访问地址>/api/v1/sso/oauth/token
     # OAuth2 获取用户信息接口
-    api_url = <IDSphere 统一认证平台地址>/api/v1/sso/oauth/userinfo
+    api_url = <IDSphere 统一认证平台访问地址>/api/v1/sso/oauth/userinfo
     ```
 ## Jenkins
-# Jenkins 单点登录
 单点登录协议：CAS3.0
 1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 Jenkins 站点信息注册到 IDSphere 统一认证平台，配置如下所示：<br><br>
 ![image](https://github.com/user-attachments/assets/6fa91a92-1efc-406c-9d95-82b5f1b00567)
@@ -134,15 +133,15 @@
    * 站点描述：描述信息。
    * 回调地址：Jenkins 的回调地址，默认为：`http[s]://<address>[:<port>]/securityRealm/finishLogin`。<br><br>
 2. **插件安装**：登录到 Jenkins 并进入【系统管理】-【插件管理】，如下图所示：<br><br>
-![image](https://github.com/user-attachments/assets/9d1fb87b-145b-4521-accd-19012ac5923c)
+![image](https://github.com/user-attachments/assets/9d1fb87b-145b-4521-accd-19012ac5923c)<br><br>
 选中箭头指示的 `CAS` 插件，点击右上角的【安装】，安装完成重启 Jenkins 即可。<br><br>
 3. **插件配置**：登录到 Jenkins 并进入【系统管理】-【全局安全配置】，如下图所示：<br><br>
 ![image](https://github.com/user-attachments/assets/eafe4980-d740-4839-9a2f-e446079f20d9)
    * 安全域：选择 `CAS`。
-   * CAS Server URL：CAS认证地址： `<IDSphere 统一认证平台地址>`。
+   * CAS Server URL：CAS认证地址，为 IDSphere 统一认证平台访问地址，不需要带任何路径。
    * CAS Protocol：选择 `CAS 3.0`。
    * Full Name Attribute：更改为 `name`。
-   * Email Attribute：更改为 `email`。<br><br>
+   * Email Attribute：更改为 `email`。
 
 **注意**：
    * 请注意红色框中的配置项，确保配置正确。
