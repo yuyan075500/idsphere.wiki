@@ -109,9 +109,9 @@
     allow_sign_up = true
     # 自动登录
     auto_login = true
-    # client_id，在 IDSphere 统一认证平台站点详情中获取
+    # client_id，在 IDSphere 统一认证平台 Grafana 站点详情中获取
     client_id = tYOvydGyamAQUTcZ
-    # client_secret，在 IDSphere 统一认证平台站点详情中获取
+    # client_secret，在 IDSphere 统一认证平台 Grafana 站点详情中获取
     client_secret = GXQzHtPSDAHIKRHuFHpSHarKQjDIIXmG
     # 固定值
     scopes = openid
@@ -206,12 +206,12 @@
    * 认证类型：选择 `OAuth2`。
    * 站点描述：描述信息。
    * 回调地址：Jira 的回调地址，默认为：`http[s]://<address>[:<port>]/plugins/servlet/oauth/callback`。<br><br>
-2. **应用安装**：登录到 Jira 并点击右上角齿轮进入【管理应用】，在应用商店搜索 `OIDC SSO`，找到如下图所示的插件并安装。<br><br>
+2. **应用安装**：登录到 Jira 并点击右上角齿轮进入【管理应用】，在应用商店搜索“OIDC SSO”，找到如下图所示的插件并安装。<br><br>
 ![image](https://github.com/user-attachments/assets/6ebd8001-916c-4767-8771-f48ff2e9b3b2)<br><br>
 应用安装完成后根据提示申请1个30天免费适用的 License，并激活。Licence 过期后，无法使用单点登录，可以注册一个 Atlassian 账号，每月都可以申请一个30天的免费 License。<br><br>
 3. **应用配置**：登录到 Jira 并点击右上角齿轮进入【管理应用】，点击左侧的【miniOrange OAuth/OIDC SSO】进入 OIDC 配置，如下图所示：<br><br>
 ![image](https://github.com/user-attachments/assets/31579e52-5612-47a3-a84b-94820f170448)<br><br>
-接下来点击【Add New App】按钮创建一个身份提供商，如下图所示：<br><br>
+点击【Add New App】按钮创建一个身份提供商，如下图所示：<br><br>
 ![image](https://github.com/user-attachments/assets/a1599eb2-0f84-4abc-8432-66d7b123a2b1)<br><br>
 选择【Custom OAuth】创建一个自定义 OAuth 应用，如下图所示：<br><br>
 ![image](https://github.com/user-attachments/assets/e034f32d-fd62-4977-a159-d64b20fba6de)<br><br>
