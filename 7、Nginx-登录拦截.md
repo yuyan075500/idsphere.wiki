@@ -19,7 +19,7 @@ server {
 	location / {
 		auth_request /auth;
 		error_page 401 500 = @error401;
-		# 后面是被代理应用的相关配置
+		# 后面是被代理应用的相关配置，此处省略
                 ......
 	}
 	
@@ -29,13 +29,13 @@ server {
 		proxy_set_header Content-Length "";
 		proxy_set_header X-Original-URI $request_uri;
 		proxy_set_header Cookie $http_cookie;
-		proxy_pass <externalUrl>/api/v1/sso/cookie/auth;
+		proxy_pass <IDSphere 统一认证平台地址>/api/v1/sso/cookie/auth;
 	}
 
 	# 认证失败后的处理
 	location @error401 {
 		# 跳转至登录页
-		return 302 <externalUrl>/login?nginx_redirect_uri=$scheme://$host$request_uri;
+		return 302 <IDSphere 统一认证平台地址>/login?nginx_redirect_uri=$scheme://$host$request_uri;
 	}
 }
 ```
