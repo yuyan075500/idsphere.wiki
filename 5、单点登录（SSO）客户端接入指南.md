@@ -438,7 +438,7 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
    箭头所指的 ID 就是账号 ID，需要将该 ID 保存下来，后续在注册站点时需要使用。
 4. **创建 IAM 账号**：点击【用户】-【创建用户】，如下所示：<br><br>
 ![image](https://github.com/user-attachments/assets/1e2d410f-c0d7-462f-9c9a-07d2d27a12ea)<br><br>
-   按要求填写用户信息，完成创建即可，需要注意的是用户名称和 IDSphere 统一认证平台中的用户姓名需要对应。<br><br>
+   按要求填写用户信息，完成创建即可，需要注意的是用户名称和 IDSphere 统一认证平台中的用户姓名需要对应。
 5. **站点注册**：登录到平台，点击【资产管理】-【站点管理】-【新增】将天翼云站点信息注册到平台，配置如下所示：
 ![image](https://github.com/user-attachments/assets/912c1e11-dedf-42e3-b346-27d68b8dc3b3)
    * 站点名称：指定一个名称，便于用户区分。
@@ -447,7 +447,7 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
    * 认证类型：选择 `SAML2`。
    * 站点描述：描述信息。
    * SP Metadata URL：填写 [天翼云元数据访问地址](https://iam.ctyun.cn/files/ctyun-federation-sp-%E7%94%9F%E4%BA%A7%E7%8E%AF%E5%A2%83.xml "天翼云元数据访问地址")相关信息，由于无法自动从天翼云元数据中加载`SP EntityID`和`SP 证书`相关信息，所以需要手动填写。
-6. **站点修改**：登录到 IDSphere 统一认证平台数据库，在 `site` 表中找到刚注册的站点信息，需要修改 `domain_id` 和 `idp_name` 这两个字段。<br><br>
+6. **站点修改**：登录到 IDSphere 统一认证平台数据库，在 `site` 表中找到刚注册的站点信息，需要修改 `domain_id` 和 `idp_name` 这两个字段。
    * domain_id：对应`第3步`获取的账号 ID。
    * idp_name：对应`第2步`获取的身份提供商 ID。<br><br>
 7. **用户绑定**：在 IDSphere 统一认证平台中找到对应的用户信息，点击【编辑】，如下图所示：<br><br>
