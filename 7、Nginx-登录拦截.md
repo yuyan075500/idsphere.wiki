@@ -1,17 +1,17 @@
 # Nginx 代理鉴权
-此功能可以针对 `Nginx` 代理的路径进行鉴权，以实现基于 `Cookie` 的单点登录。如：Kibana Dashboard、Consul Server UI等其它所有不需要鉴权就能访问的页面，为了确保安全性，那么可以使用Nginx作为代理，使其需要认证才能访问。<br><br>
-由于该功能是基=于基于 `Cookie` 实现，所以在使用上有一定限制，要求如下：
-1. 客户端的所在域必须与 IDSphere 统一认证平台域一致，假如IDSphere 统一认证平台的访问域为：`test.idsphere.cn`，则客户端的所在域必须为`xxx.idsphere.cn`。
-2. 不支持使用 `IP` 访问的客户端。如：`127.0.0.1`、`localhost`、`192.168.1.10`。 
-3. 不支持非HTTPS应用。
+IDSphere 统一认证平台支持 `Nginx` 代理的路径进行鉴权，针对像 Kibana Dashboard、Consul Server UI 等不需要登录就能访问的应用，确保安全性，就可以使用 Nginx 作为代理，并通过 IDSphere 统一认证平台鉴权后认证才能访问到应用。<br><br>
+由于该功能是基于 `Cookie` 技术实现，所以在使用上有一定限制，对客户端应用要求如下：
+1. 应用的所在域必须与 IDSphere 统一认证平台域一致，假如 IDSphere 统一认证平台的访问域为：`test.idsphere.cn`，则应用的所在域必须为`*.idsphere.cn`。
+2. 不支持使用 `IP` 访问的应用。如：`127.0.0.1`、`localhost`、`192.168.1.10` 等。 
+3. 为确保安全不支持非 HTTPS 应用。
 # 认证流程
 ![img.png](sso_example/img/nginx.jpg)
-## 认证规则
-假设有A、B、C三个客户端应用都使用Nginx进行代理鉴权，鉴权规则如下：
-* 如果用户未登录，当访问A、B、C三个客户端应用中的任何一个都将跳转至IDSphere 统一认证平台登录界面。
+# 认证规则
+假设有A、B、C三个客户端应用都配置使用 Nginx 进行代理鉴权，鉴权规则如下：
+* 如果用户从未登录，当访问A、B、C三个客户端应用中的任何一个都将跳转至 IDSphere 统一认证平台登录界面。
 * 如果用户已经登录，当访问A、B、C三个客户端应用中的任何一个都能直接访问应用。
 # Nginx 配置
-在开始配置前请确保 `Nginx` 支持 `auth_request` 模块，可以使用命令 `nginx -V` 查看，具体配置如下：
+需要确保 `Nginx` 支持 `auth_request` 模块，可以使用命令 `nginx -V` 查看，具体配置如下：
 ```nginx
 server {
 	listen 80;
@@ -20,6 +20,7 @@ server {
 		auth_request /auth;
 		error_page 401 500 = @error401;
 		# 后面是被代理应用的相关配置
+                ......
 	}
 	
 	location = /auth {
@@ -38,21 +39,21 @@ server {
 	}
 }
 ```
-在上面的示例中对 `/` 根路径进行了代理鉴权，如果需要对其它路径进行鉴权可以添加其它 `location`，在 `location` 里面添加对应的 `auth_request` 和 `error_page`。
+示例中对 `/` 根路径配置了代理鉴权，如果需要对其它路径进行鉴权可以添加其它 `location`，在 `location` 里面添加对应的 `auth_request` 和 `error_page` 配置即可。
 # Kubernetes Ingress 配置
-此功能同样支持在 `Kubernetes` 中使用 `Ingress` 进行配置，示例如下：
+配置示例如下：
 ```yaml
 kind: Ingress
 apiVersion: networking.k8s.io/v1
 metadata:
   name: my-app
   annotations:
-    nginx.ingress.kubernetes.io/auth-url: <externalUrl>/api/v1/sso/cookie/auth
+    nginx.ingress.kubernetes.io/auth-url: <IDSphere 统一认证平台地址>/api/v1/sso/cookie/auth
     nginx.ingress.kubernetes.io/server-snippet: |
       error_page 401 500 = @login;
       proxy_set_header Cookie $http_cookie;
       location @login {
-        return 302 <externalUrl>/login?nginx_redirect_uri=$scheme://$host$request_uri;
+        return 302 <IDSphere 统一认证平台地址>/login?nginx_redirect_uri=$scheme://$host$request_uri;
       }
 spec:
   ingressClassName: nginx
