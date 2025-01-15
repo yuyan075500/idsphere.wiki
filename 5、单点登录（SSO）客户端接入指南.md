@@ -179,7 +179,7 @@
     * SSO 认证：启用。
     * 认证类型：选择 `OAuth2`。
     * 站点描述：描述信息。
-    * 回调地址：JumpServer 的回调地址，默认为：`http[s]://<address>[:<port>]/core/auth/oauth2/callback/`。<br><br>
+    * 回调地址：JumpServer 的回调地址，默认为：`http[s]://<address>[:<port>]/core/auth/oauth2/callback/`。
 2. **JumpServer 配置**：登录到 JumpServer 并进入【认证设置】，如下图所示：<br><br>
 ![image](https://github.com/user-attachments/assets/4bf746a3-06d4-46df-abbd-7a801fa3bce5)<br><br>
 ![image](https://github.com/user-attachments/assets/3eb2a5d0-1aa2-4152-9a93-161dd9d61d10)<br><br>
@@ -206,10 +206,10 @@
    * SSO 认证：启用。
    * 认证类型：选择 `OAuth2`。
    * 站点描述：描述信息。
-   * 回调地址：Jira 的回调地址，默认为：`http[s]://<address>[:<port>]/plugins/servlet/oauth/callback`。<br><br>
+   * 回调地址：Jira 的回调地址，默认为：`http[s]://<address>[:<port>]/plugins/servlet/oauth/callback`。
 2. **应用安装**：登录到 Jira 并点击右上角齿轮进入【管理应用】，在应用商店搜索：OIDC SSO，找到如下图所示的插件并安装。<br><br>
 ![image](https://github.com/user-attachments/assets/6ebd8001-916c-4767-8771-f48ff2e9b3b2)<br><br>
-应用安装完成后根据提示申请1个30天免费适用的 License，并激活。Licence 过期后，无法使用单点登录，可以注册一个 Atlassian 账号，每月都可以申请一个30天的免费 License。<br><br>
+应用安装完成后根据提示申请1个30天免费适用的 License，并激活。Licence 过期后，无法使用单点登录，可以注册一个 Atlassian 账号，每月都可以申请一个30天的免费 License。
 3. **应用配置**：登录到 Jira 并点击右上角齿轮进入【管理应用】，点击左侧的【miniOrange OAuth/OIDC SSO】进入 OIDC 配置，如下图所示：<br><br>
 ![image](https://github.com/user-attachments/assets/31579e52-5612-47a3-a84b-94820f170448)
 点击【Add New App】按钮创建一个身份提供商，如下图所示：<br><br>
@@ -226,13 +226,13 @@
    * Access Token Endpoint：`<IDSphere 统一认证平台访问地址>/api/v1/sso/oauth/token`。
    * User Info Endpoint：`<IDSphere 统一认证平台访问地址>/api/v1/sso/oauth/userinfo`。<br><br>
    配置完成后点击【Save】保存。 <br><br>
-   **注意**：在此页面显示了 Jira 正确的 `Callback URL`，可以将此地址复制到 IDSphere 统一认证平台的 Jira 站点配置中作为回调地址。<br><br>
+   **注意**：在此页面显示了 Jira 正确的 `Callback URL`，可以将此地址复制到 IDSphere 统一认证平台的 Jira 站点配置中作为回调地址。
 4. **用户配置**：点击左侧的【User Profile】，需要进行用户属性配置，如下图所示：<br><br>
 ![image](https://github.com/user-attachments/assets/b59d16c8-64a8-46bd-91ad-e77e50fa0f16)<br><br>
    * Username Attribute：`username`。
    * Email Attribute：`email`。
    * Full Name Attribute：`name`。<br><br>
-   **注意**：建议将 `User Profile Mapping` 选项开启，以便自动更新用户信息到已存在的用户。<br><br>
+   **注意**：建议将 `User Profile Mapping` 选项开启，以便自动更新用户信息到已存在的用户。
 6. **高级设置**：接上步，点击左侧的【Advanced Settings】找到 `Send Parameters in Token Endpoint`，将值更改为 `Http Body`，如下图所示：<br><br>
 ![image](https://github.com/user-attachments/assets/6286bcae-177d-4e54-aa12-ed0f2e5045c9)
 ## Confluence
@@ -247,7 +247,7 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
     * SSO 认证：启用。
     * 认证类型：选择 `OAuth2`。
     * 站点描述：描述信息。
-    * 回调地址：Kubepi 的回调地址，默认为：`http[s]://<address>[:<port>]/kubepi/api/v1/sso/callback`。<br><br>
+    * 回调地址：Kubepi 的回调地址，默认为：`http[s]://<address>[:<port>]/kubepi/api/v1/sso/callback`。
 2. **Kubepi OIDC 配置**：登录进 Kubepi 控制台，点击左侧【用户管理】-【SSO】如下图所示：<br><br>
 ![image](https://github.com/user-attachments/assets/2d09cd26-bf99-4c79-a6b3-fef438476e60)<br><br>
     * 协议：选择 `OpenID Connect`。
@@ -265,7 +265,7 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
     * SSO 认证：启用。
     * 认证类型：选择 `OAuth2`。
     * 站点描述：描述信息。
-    * 回调地址：Minio 的回调地址，默认为：`http[s]://<address>[:<port>]/oauth_callback`。<br><br>
+    * 回调地址：Minio 的回调地址，默认为：`http[s]://<address>[:<port>]/oauth_callback`。
 2. **Minio OIDC配置**：登录进 Minio 控制台，点击左侧【Identity】-【OpenID】-【Create Configuration】创建一个 OIDC 的提供商，如下图所示：<br><br>
 ![image](https://github.com/user-attachments/assets/581224a7-527c-40db-be7e-3fa77ee3661b)<br><br>
     * Name：指定一个 OIDC 提供商的名称，建议是英文，经测试中文显示会有问题。
@@ -283,7 +283,7 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
     * SSO 认证：启用。
     * 认证类型：选择 `OAuth2`。
     * 站点描述：描述信息。
-    * 回调地址：GitLab 的回调地址，默认为：`http[s]://<address>[:<port>]/users/auth/openid_connect/callback`。<br><br>
+    * 回调地址：GitLab 的回调地址，默认为：`http[s]://<address>[:<port>]/users/auth/openid_connect/callback`。
 2. **GitLab配置**：编辑 GitLab 的配置文件，通常是 `gitlab.rb` 文件中添加如下配置：
    ```shell
    gitlab_rails['omniauth_enabled'] = true
@@ -380,18 +380,18 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
 单点登录协议：SAML2
 1. **获取阿里云元数据**：登录阿里云，进入【RAM访问控制】台，进入【用户SSO】管理。<br><br>
 ![image](https://github.com/user-attachments/assets/0fba1f6f-1192-48ee-9ca4-22e4a3656191)<br><br>
-保存 SAML 服务提供商元数据 URL 地址，后续在 IDSphere 统一认证平台注册站点时需要使用。<br><br>
+保存 SAML 服务提供商元数据 URL 地址，后续在 IDSphere 统一认证平台注册站点时需要使用。
 2. **创建身份提供商**：点击SSO登录设置右边的【编辑】按钮，如下图所示：<br><br>
 ![image](https://github.com/user-attachments/assets/901924d4-fb0e-42fe-a09b-7203a491c4c0)<br><br>
    * SSO 功能状态：开启。
    * 元数据文档：这里需要上传 IDP 元数据文件，可访问`<IDSphere 统一认证平台访问地址>/api/v1/sso/saml/metadata`获取，将网页中的内容以 `xml` 格式保存到本地并上传即可。
-   * 辅助域名：建议关闭。<br><br>
+   * 辅助域名：建议关闭。
 3. **获取登录地址**：点击【概览】，如下图所示：<br><br>
 ![image](https://github.com/user-attachments/assets/060f6495-0ed1-42ad-85ce-932af43612eb)<br><br>
-请保存登录地址，后续在 IDSphere 统一认证平台注册站点时需要使用。<br><br>
+请保存登录地址，后续在 IDSphere 统一认证平台注册站点时需要使用。
 4. **获取账号域名**：点击【设置】-【账号域名】获取，如下所示：<br><br>
 ![image](https://github.com/user-attachments/assets/ca93d18b-8f91-41bd-93a7-59284cda72bd)<br><br>
-请保存域名，后续在 IDSphere 统一认证平台注册站点时需要使用。<br><br>
+请保存域名，后续在 IDSphere 统一认证平台注册站点时需要使用。
 5. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将阿里云站点信息注册到 IDSphere 统一认证平台，如下所示：
 ![image](https://github.com/user-attachments/assets/b7bf0603-6a7b-486c-b6b6-6e40a86442fb)
    * 站点名称：指定一个名称，便于用户区分。
@@ -399,9 +399,9 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
    * SSO 认证：启用。
    * 认证类型：选择 `SAML2`。
    * 站点描述：描述信息。
-   * SP Metadata URL：填写从`第1步`中获取的地址，点击【获取】可以自动从阿里云元数据中加载 `SP EntityID` 和 `SP 证书` 相关信息。<br><br>
-6. **创建RAM用户**：需要确保阿里云 RAM 用户名部分和 IDSphere 统一认证平台中用户的 `username` 保持一致，所有 IDSphere 统一认证平台中需要登录到阿里云的账号都需要创建一个与之对应的阿里云 RAM 实体用户。<br><br>
-7. **站点修改**：登录到 IDSphere 统一认证平台的 `MySQL` 数据库中，在 `site` 表中找到刚注册的站点信息，将字段 `domain_id` 的值修改为从`第4步`中获取的域名。<br><br>
+   * SP Metadata URL：填写从`第1步`中获取的地址，点击【获取】可以自动从阿里云元数据中加载 `SP EntityID` 和 `SP 证书` 相关信息。
+6. **创建RAM用户**：需要确保阿里云 RAM 用户名部分和 IDSphere 统一认证平台中用户的 `username` 保持一致，所有 IDSphere 统一认证平台中需要登录到阿里云的账号都需要创建一个与之对应的阿里云 RAM 实体用户。
+7. **站点修改**：登录到 IDSphere 统一认证平台的 `MySQL` 数据库中，在 `site` 表中找到刚注册的站点信息，将字段 `domain_id` 的值修改为从`第4步`中获取的域名。
 8. **登录测试**：在浏览器打开从`第3步`中获取的登录地址，然后点击【使用企业账号登录】即可，如下图所示：<br><br>
 ![image](https://github.com/user-attachments/assets/1f20b913-e40d-405e-9695-81206be299ba)
 ## 腾讯云
@@ -411,8 +411,8 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
    * 用户 SSO：启用。
    * SSO 协议：`SAML`。
    * SAML 服务提供商元数据 URL：将此 URL 复制并保存，在 IDSphere 统一认证平台注册站点时需要使用。
-   * 身份提供商元数据文档：IDP 的元数据文件可以访问 IDSphere 统一认证平台 `<IDSphere 统一认证平台访问地址>/api/v1/sso/saml/metadata` 获取，将网页中的内容以 `xml` 格式保存到本地并上传即可。<br><br>
-2. **创建 CAM子用户**：接上步，进入【用户列表】-【新建用户】，确保用户名与平台中用户的 `username` 保持一至。当启用 SSO 后，所有子用户都无法通过账号密码方式登录腾讯云控制台，都将统一跳转至 IDP 认证。<br><br>
+   * 身份提供商元数据文档：IDP 的元数据文件可以访问 IDSphere 统一认证平台 `<IDSphere 统一认证平台访问地址>/api/v1/sso/saml/metadata` 获取，将网页中的内容以 `xml` 格式保存到本地并上传即可。
+2. **创建 CAM子用户**：接上步，进入【用户列表】-【新建用户】，确保用户名与平台中用户的 `username` 保持一至。当启用 SSO 后，所有子用户都无法通过账号密码方式登录腾讯云控制台，都将统一跳转至 IDP 认证。
 3. **站点注册**：登录到平台，点击【资产管理】-【站点管理】-【新增】将腾讯云站点信息注册到 IDSphere 统一认证平台，配置如下所示：
 ![image](https://github.com/user-attachments/assets/d8666a59-2cde-40d1-8a08-c196bff13385)
    * 站点名称：指定一个名称，便于用户区分。
