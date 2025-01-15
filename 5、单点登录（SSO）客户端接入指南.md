@@ -77,7 +77,7 @@
 
 如果你有其它第三方系统需要对接可以提交 [Issue](https://github.com/yuyan075500/idsphere/issues 'Issue')。
 ## Grafana
-单点登录协议：OAuth2.0
+单点登录协议：OAuth2.0<br><br>
 1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 Grafana 站点信息注册到 IDSphere 统一认证平台，配置如下所示：<br><br>
 ![image](https://github.com/user-attachments/assets/d4dc8864-8ba8-404c-8dfa-229a4e11ed54)
     * 站点名称：指定一个名称，便于用户区分。
