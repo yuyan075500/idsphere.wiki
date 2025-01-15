@@ -1,5 +1,5 @@
 # 使用 CAS 3.0 协议
-| 接口名称 | 接口地址                  | 请求方法 | <div style="width:400px;">请求参数</div>                  | 请求参数类型 | 返回参数                                                                                  | 
+| 接口名称 | 接口地址                  | 请求方法 | 请求参数                  | 请求参数类型 | 返回参数                                                                                  | 
 |------|-----------------------|------|-------------------------------------------------------|--------|---------------------------------------------------------------------------------------|
 | 登录 | `/login`              | GET  | `service`：客户端应用回调地址，必选。                               | Query  | 在 `URL` 中携带 `ticket` 信息重定向至客户端指定的回调地址。 |
 | 票据授权 | `/p3/serviceValidate` | GET  | `service`：客户端应用回调地址，必选。<br>`ticket`：登录成功后获取到的票据信息，必选。 | Query  | `XML` 编码后的用户信息。                                                                       |
@@ -7,7 +7,7 @@
 认证成功后返回的用户信息包含：`id`、`email`、`name`、`phone_number`和`username`。
 # 使用 OAuth 2 协议
 
-| 接口名称    | 接口地址                         | 请求方法        | <div style="width:800px;">请求参数</div>                                                                                                                                                                         | 请求参数类型 | 返回参数                                                                                                                                                                                                                              |
+| 接口名称    | 接口地址                         | 请求方法        | 请求参数                                                                                                                                                                       | 请求参数类型 | 返回参数                                                                                                                                                                                                                              |
 |---------|------------------------------|-------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | 登录    | `/login`                     | GET         | `response_type`：授权类型，固定值 `code`，必选。<br>`client_id`：客户端ID，从 IDSphere 统一认证平台获取，必选。<br>`redirect_uri`：客户端应用回调地址，必选。<br>`state`：状态码，由客户端指定任意值，请求成功后原样返回，必选。<br>`scope`：授权范围，固定值 `openid`，必选。                     | Query  | 在 `URL` 中携带 `code` 和 `state` 信息，重定向至客户端应用指定的回调地址，如：<br>`https://a.com/callback?code=xxxxxx&state=xxxxxx`                                                                                                                          |
 | 获取 Token | `/api/v1/sso/oauth/token`    | POST        | `grant_type`：授权类型，固定值 `authorization_code`，必选。<br>`client_id`：客户端ID，从 IDSphere 统一认证平台获取，必选。<br>`redirect_uri`：授权成功后的回调地址，必选。<br>`client_secret`：客户端Secret，从 IDSphere 统一认证平台获取，必选。<br>`code`：登录成功后获取到的授权码，必选。 | Body   | 返回 `Token` 信息，如：<br><pre><code>{<br>  "id_token": "",<br>  "access_token": "",<br>  "token_type": "bearer",<br>  "expires_in": 3600,<br>  "scope": "openid"<br>}</code></pre>`id_token` 和 `access_token` 都是采用 `JWT` 格式生成的`Token`。 |
@@ -35,6 +35,7 @@
     "iat": <签发时间>
 }
 ```
+**注意**：使用 OIDC 协议需要确保【系统设置】-【系统配置】-【站点基本配置】中的访问站点 URL 配置正确。
 # 使用 SAML 2 协议
 `SAML2` 客户端（SP）接入时所需要信息可以通过 IDSphere 统一认证平台的 `IDP` 元数据接口地址获取，接口地址为：`/api/v1/sso/saml/metadata`，用户授权成功后返回的用户信息如下：
 
@@ -53,27 +54,28 @@
 | userId | 天翼云专属，IAM 用户 ID        |
 | idpId | 天翼云专属，IDP（身份提供商）ID        |
 
+**注意**：使用 OIDC 协议需要确保【系统设置】-【系统配置】-【站点基本配置】中的访问站点 URL 配置正确。
 # 已通过测试的客户端列表
 通过 `CAS3.0`、`OAuth2.0`、`SAML2`、`OIDC` 协议对接成功的SSO客户端如下：
 
-| 客户端名称      | 对接协议名称   | 参考文档                                                                                                |
-|:-----------|:---------|-----------------------------------------------------------------------------------------------------|
+| 客户端名称      | 对接协议名称   | 参考文档                   |
+|:-----------|:---------|--------------------|
 | Grafana    | OAuth2.0 | [参考文档](#Grafana)      |
 | Jenkins    | CAS3.0   | [参考文档](#Jenkins)      |
 | Zabbix     | SAML2    | [参考文档](#Zabbix)       |
-| 华为云        | SAML2    | [参考文档](#华为云) |
+| Minio      | OIDC     | [参考文档](#Minio)        |
+| GitLab     | OIDC     | [参考文档](#Gitlab)       |
 | JumpServer | OAuth2.0 | [参考文档](#Jumpserver)   |
 | Jira       | OAuth2.0 | [参考文档](#Jira)         |
 | Confluence | OAuth2.0 | [参考文档](#Confluence)   |
 | KubePi     | OIDC     | [参考文档](#KubePi)       |
+| 华为云        | SAML2    | [参考文档](#华为云) |
 | 阿里云        | SAML2    | [参考文档](#阿里云)       |
 | 腾讯云        | SAML2    | [参考文档](#腾讯云)      |
-| Minio      | OIDC     | [参考文档](#Minio)        |
-| GitLab     | OIDC     | [参考文档](#Gitlab)       |
 | 天翼云        | SAML2    | [参考文档](#天翼云)        |
-| Rancher    |          | 待测试                                                                                                 |
-| 禅道         |          | 待测试                                                                                                 |
-| AWS        |          | 待测试                                                                                                 |
+| Rancher    |          | 待测试           |
+| 禅道         |          | 待测试          |
+| AWS        |          | 待测试            |
 
 如果你有其它第三方系统需要对接可以提交 [Issue](https://github.com/yuyan075500/idsphere/issues 'Issue')。
 ## Grafana
@@ -89,13 +91,13 @@
 2. **Grafana 配置修改**：编辑 `grafana.ini` 配置文件，修改的配置项如下所示：<br><br>
     ```shell
     [server]
-    # Grafana登录相关配置
+    # Grafana 登录相关配置
     protocol = http
     http_port = 3000
     domain = 192.168.200.21
     
     [auth]
-    # 禁用登录页面，可以自动跳转至 IDSphere 统一认证平台
+    # 禁用登录页面，禁用后可以自动跳转至 IDSphere 统一认证平台
     disable_login_form = true
     # 允许通过电子邮件查找用户（唯一标识）
     oauth_allow_insecure_email_lookup = true
@@ -104,10 +106,10 @@
     # 开启 OAuth 认证
     enabled = true
     # OAuth 认证的名称，便于用户区分
-    name = 信息化统一认证中心
+    name = IDSphere 统一认证平台
     # 允许自动注册用户
     allow_sign_up = true
-    # 自动登录
+    # 开启自动登录
     auto_login = true
     # client_id，在 IDSphere 统一认证平台 Grafana 站点详情中获取
     client_id = tYOvydGyamAQUTcZ
@@ -115,7 +117,7 @@
     client_secret = GXQzHtPSDAHIKRHuFHpSHarKQjDIIXmG
     # 固定值
     scopes = openid
-    # OAuth2 认证地址
+    # OAuth2 登录接口
     auth_url = <IDSphere 统一认证平台访问地址>/login
     # OAuth2 获取 Token 接口
     token_url = <IDSphere 统一认证平台访问地址>/api/v1/sso/oauth/token
@@ -142,7 +144,7 @@
    * CAS Protocol：选择 `CAS 3.0`。
    * Full Name Attribute：更改为 `name`。
    * Email Attribute：更改为 `email`。<br><br>
-    **注意**：如果 IDSphere 统一认证平台的用户登录到 Jenkins 后，用户姓名显示为乱码，引起该问题有可能是 Jenkins 在启动时 `JAVA_OPTS` 要指定使用 `UTF-8` 编码。
+    **注意**：如果 IDSphere 统一认证平台的用户登录到 Jenkins 后，若用户姓名显示为乱码，引起该问题有可能是 Jenkins 在启动时 `JAVA_OPTS` 要指定使用 `UTF-8` 编码。
 ## Zabbix
 单点登录协议：SAML2
 1. **创建密钥和证书**：此证书和密钥用于 Zabbix，可以使用 [在线生成工具](https://www.qvdv.net/tools/qvdv-csrpfx.html "在线生成工具") 创建，建议将证书有效期设置为10年，不设置密码，创建完成后需要下载 CRT 证书和私钥并按以下名称命名：
@@ -191,7 +193,7 @@
    * 授权端点地址：`<IDSphere 统一认证平台访问地址>/login`。
    * token 端点地址：`<IDSphere 统一认证平台访问地址>/v1/sso/oauth/token`。
    * 用户信息端点地址：`<IDSphere 统一认证平台访问地址>/v1/sso/oauth/userinfo`。
-   * 注销会话端点地址：`<IDSphere 统一认证平台访问地址>/logout`，IDSphere 统一认证平台不支持单点注销，这是一个伪地址。
+   * 注销会话端点地址：`<IDSphere 统一认证平台访问地址>/logout`，不支持单点注销，这是一个伪地址。
    * 同步注销：不启用。
    * 总是更新用户信息：启用。
    * 用户属于映射：平台返回的字段有：`name`、`email`、`username`、`phone_number` 可根据实际需要填写。
@@ -205,11 +207,11 @@
    * 认证类型：选择 `OAuth2`。
    * 站点描述：描述信息。
    * 回调地址：Jira 的回调地址，默认为：`http[s]://<address>[:<port>]/plugins/servlet/oauth/callback`。<br><br>
-2. **应用安装**：登录到 Jira 并点击右上角齿轮进入【管理应用】，在应用商店搜索“OIDC SSO”，找到如下图所示的插件并安装。<br><br>
+2. **应用安装**：登录到 Jira 并点击右上角齿轮进入【管理应用】，在应用商店搜索：OIDC SSO，找到如下图所示的插件并安装。<br><br>
 ![image](https://github.com/user-attachments/assets/6ebd8001-916c-4767-8771-f48ff2e9b3b2)<br><br>
 应用安装完成后根据提示申请1个30天免费适用的 License，并激活。Licence 过期后，无法使用单点登录，可以注册一个 Atlassian 账号，每月都可以申请一个30天的免费 License。<br><br>
 3. **应用配置**：登录到 Jira 并点击右上角齿轮进入【管理应用】，点击左侧的【miniOrange OAuth/OIDC SSO】进入 OIDC 配置，如下图所示：<br><br>
-![image](https://github.com/user-attachments/assets/31579e52-5612-47a3-a84b-94820f170448)<br><br>
+![image](https://github.com/user-attachments/assets/31579e52-5612-47a3-a84b-94820f170448)
 点击【Add New App】按钮创建一个身份提供商，如下图所示：<br><br>
 ![image](https://github.com/user-attachments/assets/a1599eb2-0f84-4abc-8432-66d7b123a2b1)<br><br>
 选择【Custom OAuth】创建一个自定义 OAuth 应用，如下图所示：<br><br>
@@ -382,8 +384,12 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
 2. **创建身份提供商**：点击SSO登录设置右边的【编辑】按钮，如下图所示：<br><br>
 ![image](https://github.com/user-attachments/assets/901924d4-fb0e-42fe-a09b-7203a491c4c0)<br><br>
    * SSO 功能状态：开启。
-   * 元数据文件：这里需要上传 IDP元数据文件， IDP 的元数据文件可以访问 IDSphere 统一认证平台获取，地址为：`<externalUrl>/api/v1/sso/saml/metadata`。
-   * 辅助域名：建议关闭。<br><br>
+   * 元数据文件：这里需要上传 IDP元数据文件。
+   * 辅助域名：建议关闭。
+   IDP 的元数据文档可以访问 IDSphere 统一认证平台获取，地址为：
+   ```shell
+   <IDSphere 统一认证平台访问地址>/api/v1/sso/saml/metadata
+   ```
 3. **获取登录地址**：点击【概览】，如下图所示：<br><br>
 ![image](https://github.com/user-attachments/assets/060f6495-0ed1-42ad-85ce-932af43612eb)<br><br>
 请保存登录地址，后续在 IDSphere 统一认证平台注册站点时需要使用。<br><br>
