@@ -76,3 +76,16 @@
 | AWS        |          | 待测试                                                                                                 |
 
 如果你有其它第三方系统需要对接可以提交 [Issue](https://github.com/yuyan075500/idsphere/issues 'Issue')。
+## Grafana
+## Jenkins
+## Zabbix
+## Jumpserver
+## Jira
+## Confluence
+## KubePi
+## Minio
+## Gitlab
+## 华为云
+## 阿里云
+## 腾讯云
+## 天翼云
