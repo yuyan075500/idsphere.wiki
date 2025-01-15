@@ -78,7 +78,7 @@
 如果你有其它第三方系统需要对接可以提交 [Issue](https://github.com/yuyan075500/idsphere/issues 'Issue')。
 ## Grafana
 单点登录协议：OAuth2.0
-1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 Grafana 站点信息注册到 IDSphere 统一认证平台，配置如下所示：<br><br>
+1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 Grafana 站点信息注册到 IDSphere 统一认证平台，配置如下所示：
 ![image](https://github.com/user-attachments/assets/d4dc8864-8ba8-404c-8dfa-229a4e11ed54)
     * 站点名称：指定一个名称，便于用户区分。
     * 登录地址：Grafana 的登录地址。
@@ -124,7 +124,7 @@
     ```
 ## Jenkins
 单点登录协议：CAS3.0
-1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 Jenkins 站点信息注册到 IDSphere 统一认证平台，配置如下所示：<br><br>
+1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 Jenkins 站点信息注册到 IDSphere 统一认证平台，配置如下所示：
 ![image](https://github.com/user-attachments/assets/6fa91a92-1efc-406c-9d95-82b5f1b00567)
    * 站点名称：指定一个名称，便于用户区分。
    * 登录地址：Jenkins 的登录地址。
@@ -145,7 +145,7 @@
     **注意**：如果 IDSphere 统一认证平台的用户登录到 Jenkins 后，用户姓名显示为乱码，引起该问题有可能是 Jenkins 在启动时 `JAVA_OPTS` 要指定使用 `UTF-8` 编码。
 ## Zabbix
 单点登录协议：SAML2
-1. **创建密钥和证书**：此证书和密钥用于 Zabbix，可以使用 [在线生成工具](https://www.qvdv.net/tools/qvdv-csrpfx.html "在线生成工具") 创建，建议将证书有效期设置为10年，不设置密码，创建完成后需要下载 CRT 证书和私钥并按以下名称命名：<br><br>
+1. **创建密钥和证书**：此证书和密钥用于 Zabbix，可以使用 [在线生成工具](https://www.qvdv.net/tools/qvdv-csrpfx.html "在线生成工具") 创建，建议将证书有效期设置为10年，不设置密码，创建完成后需要下载 CRT 证书和私钥并按以下名称命名：
    * sp.key：私钥。
    * sp.crt：证书。<br><br>
 2. **获取 IDP 证书**：IDP 的证书在 IDSphere 统一认证平台的【系统设置】-【系统配置】-【密钥证书管理】中获取，需要将此证书保存为 `idp.crt` 文件。<br><br>
