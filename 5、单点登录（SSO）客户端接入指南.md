@@ -429,7 +429,7 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
    * 类型：建议使用 `IAM用户SSO`，需要创建 IAM 实体用户。
    * 名称：指定一个名称，便于用户区分。
    * 描述：描述信息。
-   * 元数据文档：IDP的元数据文件可以访问 IDSphere 统一认证平台获取，地址为：`<externalUrl>/api/v1/sso/saml/metadata`。
+   * 元数据文档：IDP 的元数据文件可以访问 IDSphere 统一认证平台获取，地址为：`<IDSphere 统一认证平台访问地址>/api/v1/sso/saml/metadata`，将网页中的内容以 `xml` 格式保存到本地并上传即可。
 2. **获取身份提供商 ID**：创建完身份提供商后点击【查看】，如下所示：<br><br>
 ![image](https://github.com/user-attachments/assets/24c3a1da-5fe5-487b-9b39-7da30212b957)<br><br>
    上图中的 `ID` 就是身份提供商 ID，需要将该 ID 和登录链接保存下来，后续在注册站点时需要使用。
