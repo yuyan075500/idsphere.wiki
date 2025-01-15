@@ -267,7 +267,7 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
 2. **Minio OIDC配置**：登录进 Minio 控制台，点击左侧【Identity】-【OpenID】-【Create Configuration】创建一个 OIDC 的提供商，如下图所示：<br><br>
 ![image](https://github.com/user-attachments/assets/581224a7-527c-40db-be7e-3fa77ee3661b)<br><br>
     * Name：指定一个 OIDC 提供商的名称，建议是英文，经测试中文显示会有问题。
-    * Config URL：指定 OIDC 提供商（ IDSphere 统一认证平台）的配置地址，默认：`<IDSphere 统一认证平台访问地址>/.well-known/openid-configuration`。
+    * Config URL：指定 OIDC 提供商（ IDSphere 统一认证平台）的配置地址，默认为`<IDSphere 统一认证平台访问地址>/.well-known/openid-configuration`。
     * Client ID：在 IDSphere 统一认证平台 Minio 站点详情中获取。
     * Client Secret：在 IDSphere 统一认证平台 Minio 站点详情中获取。<br><br>
     填写完成后点击【Save】并重启 Minio 即可生效。<br><br>
