@@ -160,7 +160,7 @@
    * SP name ID format：固定值 `urn:oasis:names:tc:SAML:2.0:attrname-format:unspecified`。<br><br>
 其它选项按图示配置即可，也可以参考 [官方文档](https://www.zabbix.com/documentation/6.0/zh/manual/web_interface/frontend_sections/administration/authentication#advanced-settings "官方文档") 进行其它配置。<br><br>
 5. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 Zabbix 站点信息注册到 IDSphere 统一认证平台，配置如下所示：
-![1736907567295](https://github.com/user-attachments/assets/1b0c9de6-f764-4fc2-8c41-a943293acf1d)
+![1736910873764](https://github.com/user-attachments/assets/b5b9a997-16ab-46a9-8e4d-5917e43003d2)
    * 站点名称：指定一个名称，便于用户区分。
    * 登录地址：Zabbix 的登录地址。
    * SSO 认证：启用。
