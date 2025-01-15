@@ -384,12 +384,8 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
 2. **创建身份提供商**：点击SSO登录设置右边的【编辑】按钮，如下图所示：<br><br>
 ![image](https://github.com/user-attachments/assets/901924d4-fb0e-42fe-a09b-7203a491c4c0)<br><br>
    * SSO 功能状态：开启。
-   * 元数据文件：这里需要上传 IDP元数据文件。
+   * 元数据文档：这里需要上传 IDP 元数据文件，可访问`<IDSphere 统一认证平台访问地址>/api/v1/sso/saml/metadata`获取，将网页中的内容以 `xml` 格式保存到本地并上传即可。
    * 辅助域名：建议关闭。<br><br>
-   IDP 的元数据文档可以访问 IDSphere 统一认证平台获取，地址为：<br><br>
-   ```shell
-   <IDSphere 统一认证平台访问地址>/api/v1/sso/saml/metadata
-   ```
 3. **获取登录地址**：点击【概览】，如下图所示：<br><br>
 ![image](https://github.com/user-attachments/assets/060f6495-0ed1-42ad-85ce-932af43612eb)<br><br>
 请保存登录地址，后续在 IDSphere 统一认证平台注册站点时需要使用。<br><br>
@@ -407,7 +403,7 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
 6. **创建RAM用户**：需要确保阿里云 RAM 用户名部分和 IDSphere 统一认证平台中用户的 `username` 保持一致，所有 IDSphere 统一认证平台中需要登录到阿里云的账号都需要创建一个与之对应的阿里云 RAM 实体用户。<br><br>
 7. **站点修改**：登录到 IDSphere 统一认证平台的 `MySQL` 数据库中，在 `site` 表中找到刚注册的站点信息，将字段 `domain_id` 的值修改为从`第4步`中获取的域名。<br><br>
 8. **登录测试**：在浏览器打开从`第3步`中获取的登录地址，然后点击【使用企业账号登录】即可，如下图所示：<br><br>
-![img.png](img/aliyun-login.jpg)
+![image](https://github.com/user-attachments/assets/1f20b913-e40d-405e-9695-81206be299ba)
 ## 腾讯云
 单点登录协议：SAML2
 1. **创建身份提供商**：登录腾讯云，进入【访问管理】-【身份提供商】-【用户SSO】，SSO 登录默认是未开启，点击右边的【编辑】开启 SSO，如下图所示：<br><br>
@@ -415,7 +411,7 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
    * 用户 SSO：启用。
    * SSO 协议：`SAML`。
    * SAML 服务提供商元数据 URL：将此 URL 复制并保存，在 IDSphere 统一认证平台注册站点时需要使用。
-   * 身份提供商元数据文档：IDP 的元数据文件可以访问 IDSphere 统一认证平台 `<externalUrl>/api/v1/sso/saml/metadata` 获取，将网页中的内容以`xml` 格式保存到本地并上传即可。<br><br>
+   * 身份提供商元数据文档：IDP 的元数据文件可以访问 IDSphere 统一认证平台 `<IDSphere 统一认证平台访问地址>/api/v1/sso/saml/metadata` 获取，将网页中的内容以 `xml` 格式保存到本地并上传即可。<br><br>
 2. **创建 CAM子用户**：接上步，进入【用户列表】-【新建用户】，确保用户名与平台中用户的 `username` 保持一至。当启用 SSO 后，所有子用户都无法通过账号密码方式登录腾讯云控制台，都将统一跳转至 IDP 认证。<br><br>
 3. **站点注册**：登录到平台，点击【资产管理】-【站点管理】-【新增】将腾讯云站点信息注册到 IDSphere 统一认证平台，配置如下所示：
 ![image](https://github.com/user-attachments/assets/d8666a59-2cde-40d1-8a08-c196bff13385)
@@ -450,10 +446,10 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
    * SSO 认证：启用。
    * 认证类型：选择 `SAML2`。
    * 站点描述：描述信息。
-   * SP Metadata URL：填写 [天翼云元数据访问地址](https://iam.ctyun.cn/files/ctyun-federation-sp-%E7%94%9F%E4%BA%A7%E7%8E%AF%E5%A2%83.xml "天翼云元数据访问地址")相关信息，由于无法自动从天翼云元数据中加载`SP EntityID`和`SP 证书`相关信息，所以需要手动填写。<br><br>
+   * SP Metadata URL：填写 [天翼云元数据访问地址](https://iam.ctyun.cn/files/ctyun-federation-sp-%E7%94%9F%E4%BA%A7%E7%8E%AF%E5%A2%83.xml "天翼云元数据访问地址")相关信息，由于无法自动从天翼云元数据中加载`SP EntityID`和`SP 证书`相关信息，所以需要手动填写。
 6. **站点修改**：登录到 IDSphere 统一认证平台数据库，在 `site` 表中找到刚注册的站点信息，需要修改 `domain_id` 和 `idp_name` 这两个字段。<br><br>
    * domain_id：对应`第3步`获取的账号 ID。
    * idp_name：对应`第2步`获取的身份提供商 ID。<br><br>
 7. **用户绑定**：在 IDSphere 统一认证平台中找到对应的用户信息，点击【编辑】，如下图所示：<br><br>
-![image](https://github.com/user-attachments/assets/365bbf5e-1ca3-4e18-bce5-1baaa3116b33)<br><br>
+![image](https://github.com/user-attachments/assets/365bbf5e-1ca3-4e18-bce5-1baaa3116b33)
    需要将天翼云对应 IAM 账号 ID和 IDSphere 统一认证平台的账号进行一个绑定，使用的就是`第4步`创建的 IAM 账号 ID，该 ID 在创建完用户后可以在账号列表中获取。
