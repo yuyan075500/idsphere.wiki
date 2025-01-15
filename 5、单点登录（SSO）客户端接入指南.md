@@ -77,7 +77,7 @@
 
 如果你有其它第三方系统需要对接可以提交 [Issue](https://github.com/yuyan075500/idsphere/issues 'Issue')。
 ## Grafana
-单点登录协议：OAuth2.0<br><br>
+单点登录协议：OAuth2.0
 1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 Grafana 站点信息注册到 IDSphere 统一认证平台，配置如下所示：<br><br>
 ![image](https://github.com/user-attachments/assets/d4dc8864-8ba8-404c-8dfa-229a4e11ed54)
     * 站点名称：指定一个名称，便于用户区分。
@@ -123,6 +123,30 @@
     api_url = <IDSphere 统一认证平台地址>/api/v1/sso/oauth/userinfo
     ```
 ## Jenkins
+# Jenkins 单点登录
+单点登录协议：CAS3.0
+1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 Jenkins 站点信息注册到 IDSphere 统一认证平台，配置如下所示：<br><br>
+![image](https://github.com/user-attachments/assets/6fa91a92-1efc-406c-9d95-82b5f1b00567)
+   * 站点名称：指定一个名称，便于用户区分。
+   * 登录地址：Jenkins 的登录地址。
+   * SSO 认证：启用。
+   * 认证类型：选择 `CAS3.0`。
+   * 站点描述：描述信息。
+   * 回调地址：Jenkins 的回调地址，默认为：`http[s]://<address>[:<port>]/securityRealm/finishLogin`。<br><br>
+2. **插件安装**：登录到 Jenkins 并进入【系统管理】-【插件管理】，如下图所示：<br><br>
+![image](https://github.com/user-attachments/assets/9d1fb87b-145b-4521-accd-19012ac5923c)
+选中箭头指示的 `CAS` 插件，点击右上角的【安装】，安装完成重启 Jenkins 即可。<br><br>
+3. **插件配置**：登录到 Jenkins 并进入【系统管理】-【全局安全配置】，如下图所示：<br><br>
+![image](https://github.com/user-attachments/assets/eafe4980-d740-4839-9a2f-e446079f20d9)
+   * 安全域：选择 `CAS`。
+   * CAS Server URL：CAS认证地址： `<IDSphere 统一认证平台地址>`。
+   * CAS Protocol：选择 `CAS 3.0`。
+   * Full Name Attribute：更改为 `name`。
+   * Email Attribute：更改为 `email`。<br><br>
+
+**注意**：
+   * 请注意红色框中的配置项，确保配置正确。
+   * 如果 IDSphere 统一认证平台的用户登录到 Jenkins 后，用户姓名显示为乱码，引起该问题有可能是 Jenkins 在启动时 `JAVA_OPTS` 要指定使用 `UTF-8` 编码。
 ## Zabbix
 ## Jumpserver
 ## Jira
