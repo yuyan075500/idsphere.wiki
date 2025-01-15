@@ -170,8 +170,73 @@
    * SP EntityID：Zabbix 的 SP EntityID，与 Zabbix【认证】配置界面中的保持一致。
    * SP 证书：将 `sp.crt` 文件内容粘贴到此处。
 ## Jumpserver
+单点登录协议：OAuth2.0
+1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 JumpServer 站点信息注册到 IDSphere 统一认证平台，配置如下所示：<br><br>
+![image](https://github.com/user-attachments/assets/2aeb4730-b4b4-4d39-b878-c9e67dd1f67c)<br><br>
+    * 站点名称：指定一个名称，便于用户区分。
+    * 登录地址：JumpServer 的登录地址。
+    * SSO 认证：启用。
+    * 认证类型：选择 `OAuth2`。
+    * 站点描述：描述信息。
+    * 回调地址：JumpServer 的回调地址，默认为：`http[s]://<address>[:<port>]/core/auth/oauth2/callback/`。<br><br>
+2. **JumpServer 配置**：登录到 JumpServer 并进入【认证设置】，如下图所示：<br><br>
+![image](https://github.com/user-attachments/assets/4bf746a3-06d4-46df-abbd-7a801fa3bce5)<br><br>
+![image](https://github.com/user-attachments/assets/3eb2a5d0-1aa2-4152-9a93-161dd9d61d10)<br><br>
+   * 启用 OAuth2 认证：启用。
+   * 服务提供商：便于用户区分，在 JumpServer 登录页可以看到此名称。
+   * 图标：在登录的时候会展示。
+   * 客户端 ID：在 IDSphere 统一认证平台 Jumpserver 站点详情中获取。
+   * 客户端密钥：在 IDSphere 统一认证平台 Jumpserver 站点详情中获取。
+   * Token 获取方法：选择 `POST`。
+   * 范围：指定为：`openid`。
+   * 授权端点地址：`<IDSphere 统一认证平台访问地址>/login`。
+   * token 端点地址：`<IDSphere 统一认证平台访问地址>/v1/sso/oauth/token`。
+   * 用户信息端点地址：`<IDSphere 统一认证平台访问地址>/v1/sso/oauth/userinfo`。
+   * 注销会话端点地址：`<IDSphere 统一认证平台访问地址>/logout`，IDSphere 统一认证平台不支持单点注销，这是一个伪地址。
+   * 同步注销：不启用。
+   * 总是更新用户信息：启用。
+   * 用户属于映射：平台返回的字段有：`name`、`email`、`username`、`phone_number` 可根据实际需要填写。
 ## Jira
+单点登录协议：OAuth2。
+1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 Jira 站点信息注册到 IDSphere 统一认证平台，配置如下所示：<br><br>
+![image](https://github.com/user-attachments/assets/5a45d15b-f0f6-4f69-b5dd-dfa3b9475002)<br><br>
+   * 站点名称：指定一个名称，便于用户区分。
+   * 登录地址：Jira 的登录地址。
+   * SSO 认证：启用。
+   * 认证类型：选择 `OAuth2`。
+   * 站点描述：描述信息。
+   * 回调地址：Jira 的回调地址，默认为：`http[s]://<address>[:<port>]/plugins/servlet/oauth/callback`。<br><br>
+2. **应用安装**：登录到 Jira 并点击右上角齿轮进入【管理应用】，在应用商店搜索 `OIDC SSO`，找到如下图所示的插件并安装。<br><br>
+![image](https://github.com/user-attachments/assets/6ebd8001-916c-4767-8771-f48ff2e9b3b2)<br><br>
+应用安装完成后根据提示申请1个30天免费适用的 License，并激活。Licence 过期后，无法使用单点登录，可以注册一个 Atlassian 账号，每月都可以申请一个30天的免费 License。<br><br>
+3. **应用配置**：登录到 Jira 并点击右上角齿轮进入【管理应用】，点击左侧的【miniOrange OAuth/OIDC SSO】进入 OIDC 配置，如下图所示：<br><br>
+![image](https://github.com/user-attachments/assets/31579e52-5612-47a3-a84b-94820f170448)<br><br>
+接下来点击【Add New App】按钮创建一个身份提供商，如下图所示：<br><br>
+![image](https://github.com/user-attachments/assets/a1599eb2-0f84-4abc-8432-66d7b123a2b1)<br><br>
+选择【Custom OAuth】创建一个自定义 OAuth 应用，如下图所示：<br><br>
+![image](https://github.com/user-attachments/assets/e034f32d-fd62-4977-a159-d64b20fba6de)<br><br>
+将 OAuth 的配置信息填到下面的表单中，如下图所示：<br><br>
+![image](https://github.com/user-attachments/assets/276b7573-1ffd-41dc-aa9f-406c41612c7e)<br><br>
+   * Custom App Name：可以自定义，用于显示在 Jira 的登录页。
+   * Client Id：在 IDSphere 统一认证平台的站点详情中获取。
+   * Client Secret：在 IDSphere 统一认证平台的站点详情中获取。
+   * Scope：`openid`。
+   * Authorization Endpoint：`<IDSphere 统一认证平台访问地址>/login`。
+   * Access Token Endpoint：`<IDSphere 统一认证平台访问地址>/api/v1/sso/oauth/token`。
+   * User Info Endpoint：`<IDSphere 统一认证平台访问地址>/api/v1/sso/oauth/userinfo`。<br><br>
+   配置完成后点击【Save】保存。 <br><br>
+   **注意**：在此页面显示了 Jira 正确的 `Callback URL`，可以将此地址复制到 IDSphere 统一认证平台的 Jira 站点配置中作为回调地址。<br><br>
+4. **用户配置**：点击左侧的【User Profile】，需要进行用户属性配置，如下图所示：<br><br>
+![image](https://github.com/user-attachments/assets/b59d16c8-64a8-46bd-91ad-e77e50fa0f16)<br><br>
+   * Username Attribute：`username`。
+   * Email Attribute：`email`。
+   * Full Name Attribute：`name`。<br><br>
+   **注意**：建议将 `User Profile Mapping` 选项开启，以便自动更新用户信息到已存在的用户。<br><br>
+6. **高级设置**：接上步，点击左侧的【Advanced Settings】找到 `Send Parameters in Token Endpoint`，将值更改为 `Http Body`，如下图所示：<br><br>
+![image](https://github.com/user-attachments/assets/6286bcae-177d-4e54-aa12-ed0f2e5045c9)
 ## Confluence
+单点登录协议：OAuth2。<br><br>
+Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 即可。
 ## KubePi
 ## Minio
 ## Gitlab
