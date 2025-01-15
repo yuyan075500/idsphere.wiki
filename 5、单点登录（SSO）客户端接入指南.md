@@ -141,9 +141,8 @@
    * CAS Server URL：CAS认证地址，为 IDSphere 统一认证平台访问地址，不需要带任何路径。
    * CAS Protocol：选择 `CAS 3.0`。
    * Full Name Attribute：更改为 `name`。
-   * Email Attribute：更改为 `email`。
-
-**注意**：如果 IDSphere 统一认证平台的用户登录到 Jenkins 后，用户姓名显示为乱码，引起该问题有可能是 Jenkins 在启动时 `JAVA_OPTS` 要指定使用 `UTF-8` 编码。
+   * Email Attribute：更改为 `email`。<br><br>
+    **注意**：如果 IDSphere 统一认证平台的用户登录到 Jenkins 后，用户姓名显示为乱码，引起该问题有可能是 Jenkins 在启动时 `JAVA_OPTS` 要指定使用 `UTF-8` 编码。
 ## Zabbix
 单点登录协议：SAML2
 1. **创建密钥和证书**：此证书和密钥用于 Zabbix，可以使用 [在线生成工具](https://www.qvdv.net/tools/qvdv-csrpfx.html "在线生成工具") 创建，建议将证书有效期设置为10年，不设置密码，创建完成后需要下载 CRT 证书和私钥并按以下名称命名：<br><br>
