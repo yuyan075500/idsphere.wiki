@@ -365,8 +365,8 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
    * SSO 认证：启用。
    * 认证类型：选择 `SAML2`。
    * 站点描述：描述信息。
-   * SP Metadata URL：填写 [华为云元数据访问地址](https://auth.huaweicloud.com/authui/saml/metadata.xml "华为云元数据访问地址") 相关信息，点击【获取】按钮自动从华为云元数据中加载 `SP EntityID` 和 `SP 证书` 相关信息。<br><br>
-5. **站点修改**：登录到 IDSphere 统一认证平台数据库，在 `site` 表中找到刚注册的站点信息，需要修改 `domain_id`、`redirect_url` 和 `idp_name` 这三个字段。<br><br>
+   * SP Metadata URL：填写 [华为云元数据访问地址](https://auth.huaweicloud.com/authui/saml/metadata.xml "华为云元数据访问地址") 相关信息，点击【获取】按钮自动从华为云元数据中加载 `SP EntityID` 和 `SP 证书` 相关信息。
+5. **站点修改**：登录到 IDSphere 统一认证平台数据库，在 `site` 表中找到刚注册的华为云站点信息，需要修改 `domain_id`、`redirect_url` 和 `idp_name` 这三个字段。
    * domain_id：与华为云身份提供商配置界面的登录连接中的 `domain_id` 保持一致。
    * redirect_url：用户登录成功后的跳转地址，如：`https://console.huaweicloud.com/console/?region=cn-east-3` 。
    * idp_name：与华为云创建的身份提供商名称保持一致。
