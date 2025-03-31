@@ -465,10 +465,12 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
    * 回调地址：默认为：`http[s]://<address>[:<port>]/c/oidc/callback`。
    * 站点描述：描述信息。
 2. **Harbor 配置**：登录到 Harbor 进入【系统管理】-【配置管理】-【认证模式】，如下图所示：<br><br>
-![1743410331383](https://github.com/user-attachments/assets/dc8b9553-fcc7-4878-94dc-696d727db4c4)
+![image](https://github.com/user-attachments/assets/a5f8dbb8-940b-4c97-825b-c375198de775)
    * 认证模式：选择 `OIDC`。
    * OIDC 供应商：输入自定义名称，在 Harbor 登录页会显示该名称。
    * OIDC Endpoint：IDSphere 统一认证平台访问地址，Harbor 会在地址后面自动添加 `/.well-known/openid-configuration` 路径.
    * OIDC 客户端标识：客户端的 ID，在 IDSphere 统一认证平台 Harbor 站点详情中获取。
    * OIDC 客户端密码：客户端的密钥，在 IDSphere 统一认证平台 Harbor 站点详情中获取
-   * OIDC Scope：固定值，为：`openid`。<br><br>
+   * OIDC Scope：固定值，为：`openid`。
+   * 验证证书：取消选择。
+   * 用户名声明：指定为 `username`。<br><br>
