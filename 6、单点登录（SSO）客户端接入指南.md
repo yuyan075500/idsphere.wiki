@@ -76,6 +76,7 @@
 | Rancher    |          | 待测试           |
 | 禅道         |          | 待测试          |
 | AWS        |          | 待测试            |
+| Harbor     | OIDC | [参考文件](#Harbor)  |
 
 如果你有其它第三方系统需要对接可以提交 [Issue](https://github.com/yuyan075500/idsphere/issues 'Issue')。
 ## Grafana
