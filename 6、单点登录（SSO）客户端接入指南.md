@@ -453,3 +453,21 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
 7. **用户绑定**：在 IDSphere 统一认证平台中找到对应的用户信息，点击【编辑】，如下图所示：<br><br>
 ![image](https://github.com/user-attachments/assets/365bbf5e-1ca3-4e18-bce5-1baaa3116b33)
    需要将天翼云对应 IAM 账号 ID和 IDSphere 统一认证平台的账号进行一个绑定，使用的就是`第4步`创建的 IAM 账号 ID，该 ID 在创建完用户后可以在账号列表中获取。
+## Harbor
+单点登录协议：OIDC
+1. **站点注册**：登录到平台，点击【资产管理】-【站点管理】-【新增】将 Harbor 站点信息注册到平台，配置如下所示：
+![image](https://github.com/user-attachments/assets/a5d99a5b-32fc-4994-b139-758612ae2ae7)
+   * 站点名称：指定一个名称，便于用户区分。
+   * 登录地址：Harbor 的登录地址。
+   * SSO 认证：启用。
+   * 认证类型：选择 `OAuth2`。
+   * 回调地址：默认为：`http[s]://<address>[:<port>]/c/oidc/callback`。
+   * 站点描述：描述信息。
+2. **Harbor 配置**：登录到 Harbor 进入【系统管理】-【配置管理】-【认证模式】，如下图所示：<br><br>
+![1743410331383](https://github.com/user-attachments/assets/dc8b9553-fcc7-4878-94dc-696d727db4c4)
+   * 认证模式：选择 `OIDC`。
+   * OIDC 供应商：输入自定义名称，在 Harbor 登录页会显示该名称。
+   * OIDC Endpoint：IDSphere 统一认证平台访问地址，Harbor 会在地址后面自动添加 `/.well-known/openid-configuration` 路径.
+   * OIDC 客户端标识：客户端的 ID，在 IDSphere 统一认证平台 Harbor 站点详情中获取。
+   * OIDC 客户端密码：客户端的密钥，在 IDSphere 统一认证平台 Harbor 站点详情中获取
+   * OIDC Scope：固定值，为：`openid`。<br><br>
