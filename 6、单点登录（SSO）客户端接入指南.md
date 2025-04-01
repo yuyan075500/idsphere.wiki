@@ -73,7 +73,7 @@
 | 阿里云        | SAML2    | [参考文档](#阿里云)       |
 | 腾讯云        | SAML2    | [参考文档](#腾讯云)      |
 | 天翼云        | SAML2    | [参考文档](#天翼云)        |
-| Rancher    |          | 待测试           |
+| Rancher    |          | [参考文档](#Rancher)           |
 | 禅道         |          | 待测试          |
 | AWS        |          | 待测试            |
 | Harbor     | OIDC | [参考文件](#Harbor)  |
@@ -468,9 +468,29 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
 ![image](https://github.com/user-attachments/assets/986d806a-b27f-4703-9db2-a95978432496)
    * 认证模式：选择 `OIDC`。
    * OIDC 供应商：输入自定义名称，在 Harbor 登录页会显示该名称。
-   * OIDC Endpoint：IDSphere 统一认证平台访问地址，Harbor 会在地址后面自动添加 `/.well-known/openid-configuration` 路径.
+   * OIDC Endpoint：IDSphere 统一认证平台访问地址，Harbor 会在地址后面自动添加 `/.well-known/openid-configuration` 路径。
    * OIDC 客户端标识：客户端的 ID，在 IDSphere 统一认证平台 Harbor 站点详情中获取。
-   * OIDC 客户端密码：客户端的密钥，在 IDSphere 统一认证平台 Harbor 站点详情中获取
+   * OIDC 客户端密码：客户端的密钥，在 IDSphere 统一认证平台 Harbor 站点详情中获取。
    * OIDC Scope：固定值，为：`openid`。
    * 验证证书：取消选择。
    * 用户名声明：指定为 `username`。<br><br>
+## Rancher
+单点登录协议：OIDC
+1. **站点注册**：登录到平台，点击【资产管理】-【站点管理】-【新增】将 Rancher 站点信息注册到平台，配置如下所示：
+![1743486101033](https://github.com/user-attachments/assets/616a42a2-7286-4327-a317-c35cff95cd3c)
+   * 站点名称：指定一个名称，便于用户区分。
+   * 登录地址：Rancher 的登录地址。
+   * SSO 认证：启用。
+   * 认证类型：选择 `OAuth2`。
+   * 回调地址：默认为：`http[s]://<address>[:<port>]/verify-auth`。
+   * 站点描述：描述信息。
+2. **Rancher 配置**：登录到 Rancher,点击左侧【Users & Authentication】-【Auth Provider】-【Generic OIDC】，如下图所示：<br><br>
+![image](https://github.com/user-attachments/assets/77d62142-b570-4d52-a938-8b44c6cffa04)
+   * Client ID：客户端的 ID，在 IDSphere 统一认证平台 Harbor 站点详情中获取。
+   * Client Secret：客户端的密钥，在 IDSphere 统一认证平台 Harbor 站点详情中获取。
+   * Scopes ：只需要保留 `openid`。
+   * Endpoints：选择 `Specify`。
+   * Rancher URL：保持默认，默认为：`http[s]://<address>[:<port>]/verify-auth`。
+   * Issuer：为IDSphere 统一认证平台访问地址，格式为：`http[s]://<address>[:<port>]`。
+   * Auth Endpoint：为IDSphere 统一认证平台访问地址，后面再加上 `/login`。<br><br>
+    完成后点击下方的【Enable】保存即可。
