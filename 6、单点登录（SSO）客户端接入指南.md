@@ -491,6 +491,6 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
    * Scopes ：只需要保留 `openid`。
    * Endpoints：选择 `Specify`。
    * Rancher URL：保持默认，默认为：`http[s]://<address>[:<port>]/verify-auth`。
-   * Issuer：为IDSphere 统一认证平台访问地址，格式为：`http[s]://<address>[:<port>]`。
-   * Auth Endpoint：为IDSphere 统一认证平台访问地址，后面再加上 `/login`。<br><br>
+   * Issuer：为 IDSphere 统一认证平台访问地址，格式为：`http[s]://<address>[:<port>]`。
+   * Auth Endpoint：为 IDSphere 统一认证平台访问地址，后面再加上 `/login`。<br><br>
     完成后点击下方的【Enable】保存即可。
