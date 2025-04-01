@@ -73,7 +73,7 @@
 | 阿里云        | SAML2    | [参考文档](#阿里云)       |
 | 腾讯云        | SAML2    | [参考文档](#腾讯云)      |
 | 天翼云        | SAML2    | [参考文档](#天翼云)        |
-| Rancher    |          | [参考文档](#Rancher)           |
+| Rancher    | OIDC          | [参考文档](#Rancher)           |
 | 禅道         |          | 待测试          |
 | AWS        |          | 待测试            |
 | Harbor     | OIDC | [参考文件](#Harbor)  |
