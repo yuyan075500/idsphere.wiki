@@ -13,7 +13,7 @@
 | 获取 Token | `/api/v1/sso/oauth/token`    | POST        | `grant_type`：授权类型，固定值 `authorization_code`，必选。<br>`client_id`：客户端ID，从 IDSphere 统一认证平台获取，必选。<br>`redirect_uri`：授权成功后的回调地址，必选。<br>`client_secret`：客户端Secret，从 IDSphere 统一认证平台获取，必选。<br>`code`：登录成功后获取到的授权码，必选。 | Body   | 返回 `Token` 信息，如：<br><pre><code>{<br>  "id_token": "",<br>  "access_token": "",<br>  "token_type": "bearer",<br>  "expires_in": 3600,<br>  "scope": "openid"<br>}</code></pre>`id_token` 和 `access_token` 都是采用 `JWT` 格式生成的`Token`。 |
 | 获取用户信息  | `/api/v1/sso/oauth/userinfo` | GET<br>POST | 在请求头中携带 `Authorization` 字段，值为`Bearer <access_token>`，必选。                                                                                                                                                     | Header | JSON格式用户信息。                                                                                                                                                                                                                       |
 
-认证成功后返回的用户信息包含：`id`、`email`、`name`、`phone_number`和`username`。
+认证成功后返回的用户信息包含：`id`、`email`、`name`、`phone_number`、`username` 和 `sub`。
 # 使用 OIDC 协议
 `OIDC` 客户端接入参考 `OAuth2.0` 协议接入指南，另外 IDSphere 统一认证平台提供了专属 `OIDC` 配置信息接口，接口地址为：`/.well-known/openid-configuration`。<br><br>
 使用 `OIDC` 协议接入，用户授权成功后获取的 JWT Token 的 Claims 信息如下：
