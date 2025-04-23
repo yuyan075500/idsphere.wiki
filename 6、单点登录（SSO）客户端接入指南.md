@@ -202,7 +202,7 @@
 ## JumpserverCAS
 单点登录协议：CAS3.0
 1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 JumpServer 站点信息注册到 IDSphere 统一认证平台，配置如下所示：
-![image](https://github.com/user-attachments/assets/2aeb4730-b4b4-4d39-b878-c9e67dd1f67c)
+![image](https://github.com/user-attachments/assets/907f7d77-e992-4109-acce-21cc2e3df5ec)<br><br>
     * 站点名称：指定一个名称，便于用户区分。
     * 登录地址：JumpServer 的登录地址。
     * SSO 认证：启用。
@@ -210,8 +210,7 @@
     * 站点描述：描述信息。
     * 回调地址：JumpServer 的回调地址，默认为：`http[s]://<address>[:<port>]/core/auth/cas/login/?next=%2Fui%2F`。
 2. **JumpServer 配置**：登录到 JumpServer 并进入【认证设置】，如下图所示：<br><br>
-![image](https://github.com/user-attachments/assets/4bf746a3-06d4-46df-abbd-7a801fa3bce5)<br><br>
-![image](https://github.com/user-attachments/assets/3eb2a5d0-1aa2-4152-9a93-161dd9d61d10)<br><br>
+![image](https://github.com/user-attachments/assets/1ae2c1e7-d5b6-4f2d-8176-67051f9aad9c)<br><br>
    * CAS：选中，代表启用 CAS 认证。
    * 服务端地址：
    * 回调地址：
