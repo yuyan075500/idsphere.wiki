@@ -1,17 +1,17 @@
 # 使用 CAS 3.0 协议
-| 接口名称 | 接口地址                  | 请求方法 | 请求参数                  | 请求参数类型 | 返回参数                                                                                  | 
-|------|-----------------------|------|-------------------------------------------------------|--------|---------------------------------------------------------------------------------------|
-| 登录 | `/login`              | GET  | `service`：客户端应用回调地址，必选。                               | Query  | 在 `URL` 中携带 `ticket` 信息重定向至客户端指定的回调地址。 |
-| 票据授权 | `/p3/serviceValidate` | GET  | `service`：客户端应用回调地址，必选。<br>`ticket`：登录成功后获取到的票据信息，必选。 | Query  | `XML` 编码后的用户信息。                                                                       |
+| 接口名称 | 接口地址                  | 请求方法 | 请求参数                                                  | 请求参数类型 | 返回参数                                   | 
+|------|-----------------------|------|-------------------------------------------------------|--------|----------------------------------------|
+| 登录   | `/login`              | GET  | `service`：客户端应用回调地址，必选。                               | Query  | 在 `URL` 中携带 `ticket` 信息重定向至客户端指定的回调地址。 |
+| 票据授权 | `/p3/serviceValidate` | GET  | `service`：客户端应用回调地址，必选。<br>`ticket`：登录成功后获取到的票据信息，必选。 | Query  | `XML` 编码后的用户信息。                        |
 
 认证成功后返回的用户信息包含：`id`、`email`、`name`、`phone_number`和`username`。
 # 使用 OAuth 2 协议
 
-| 接口名称    | 接口地址                         | 请求方法        | 请求参数                                                                                                                                                                       | 请求参数类型 | 返回参数                                                                                                                                                                                                                              |
-|---------|------------------------------|-------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 登录    | `/login`                     | GET         | `response_type`：授权类型，固定值 `code`，必选。<br>`client_id`：客户端ID，从 IDSphere 统一认证平台获取，必选。<br>`redirect_uri`：客户端应用回调地址，必选。<br>`state`：状态码，由客户端指定任意值，请求成功后原样返回，必选。<br>`scope`：授权范围，固定值 `openid`，必选。                     | Query  | 在 `URL` 中携带 `code` 和 `state` 信息，重定向至客户端应用指定的回调地址，如：<br>`https://a.com/callback?code=xxxxxx&state=xxxxxx`                                                                                                                          |
+| 接口名称     | 接口地址                         | 请求方法        | 请求参数                                                                                                                                                                                                         | 请求参数类型 | 返回参数                                                                                                                                                                                                                              |
+|----------|------------------------------|-------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 登录       | `/login`                     | GET         | `response_type`：授权类型，固定值 `code`，必选。<br>`client_id`：客户端ID，从 IDSphere 统一认证平台获取，必选。<br>`redirect_uri`：客户端应用回调地址，必选。<br>`state`：状态码，由客户端指定任意值，请求成功后原样返回，必选。<br>`scope`：授权范围，固定值 `openid`，必选。                     | Query  | 在 `URL` 中携带 `code` 和 `state` 信息，重定向至客户端应用指定的回调地址，如：<br>`https://a.com/callback?code=xxxxxx&state=xxxxxx`                                                                                                                          |
 | 获取 Token | `/api/v1/sso/oauth/token`    | POST        | `grant_type`：授权类型，固定值 `authorization_code`，必选。<br>`client_id`：客户端ID，从 IDSphere 统一认证平台获取，必选。<br>`redirect_uri`：授权成功后的回调地址，必选。<br>`client_secret`：客户端Secret，从 IDSphere 统一认证平台获取，必选。<br>`code`：登录成功后获取到的授权码，必选。 | Body   | 返回 `Token` 信息，如：<br><pre><code>{<br>  "id_token": "",<br>  "access_token": "",<br>  "token_type": "bearer",<br>  "expires_in": 3600,<br>  "scope": "openid"<br>}</code></pre>`id_token` 和 `access_token` 都是采用 `JWT` 格式生成的`Token`。 |
-| 获取用户信息  | `/api/v1/sso/oauth/userinfo` | GET<br>POST | 在请求头中携带 `Authorization` 字段，值为`Bearer <access_token>`，必选。                                                                                                                                                     | Header | JSON格式用户信息。                                                                                                                                                                                                                       |
+| 获取用户信息   | `/api/v1/sso/oauth/userinfo` | GET<br>POST | 在请求头中携带 `Authorization` 字段，值为`Bearer <access_token>`，必选。                                                                                                                                                     | Header | JSON格式用户信息。                                                                                                                                                                                                                       |
 
 认证成功后返回的用户信息包含：`id`、`email`、`name`、`phone_number`、`username` 和 `sub`。
 # 使用 OIDC 协议
@@ -39,44 +39,45 @@
 # 使用 SAML 2 协议
 `SAML2` 客户端（SP）接入时所需要信息可以通过 IDSphere 统一认证平台的 `IDP` 元数据接口地址获取，接口地址为：`/api/v1/sso/saml/metadata`，用户授权成功后返回的用户信息如下：
 
-| 属性值                              | 属性描述                            |
-|----------------------------------|---------------------------------|
-| name                             | 姓名                              |
-| username                         | 用户名                             |
-| email                            | 邮箱地址                            |
-| phone_number                     | 电话号码                            |
-| IAM_SAML_Attributes_xUserId      | 华为云专属，IAM 用户名                     |
-| IAM_SAML_Attributes_redirect_url | 华为云专属，登录成功后的跳地址                 |
+| 属性值                              | 属性描述                                   |
+|----------------------------------|----------------------------------------|
+| name                             | 姓名                                     |
+| username                         | 用户名                                    |
+| email                            | 邮箱地址                                   |
+| phone_number                     | 电话号码                                   |
+| IAM_SAML_Attributes_xUserId      | 华为云专属，IAM 用户名                          |
+| IAM_SAML_Attributes_redirect_url | 华为云专属，登录成功后的跳地址                        |
 | IAM_SAML_Attributes_domain_id    | 华为云专属，配置 IDP（身份提供商）时，自动生成的 `domain_id` |
-| IAM_SAML_Attributes_idp_id       | 华为云专属，创建的 IDP（身份提供商）名称        |
-| nickName       | 天翼云专属，IAM 用户姓名        |
-| accountId | 天翼云专属，账号 ID        |
-| userId | 天翼云专属，IAM 用户 ID        |
-| idpId | 天翼云专属，IDP（身份提供商）ID        |
+| IAM_SAML_Attributes_idp_id       | 华为云专属，创建的 IDP（身份提供商）名称                 |
+| nickName                         | 天翼云专属，IAM 用户姓名                         |
+| accountId                        | 天翼云专属，账号 ID                            |
+| userId                           | 天翼云专属，IAM 用户 ID                        |
+| idpId                            | 天翼云专属，IDP（身份提供商）ID                     |
 
 **注意**：使用 OIDC 协议需要确保【系统设置】-【系统配置】-【站点基本配置】中的访问站点 URL 配置正确。
 # 已通过测试的客户端列表
 通过 `CAS3.0`、`OAuth2.0`、`SAML2`、`OIDC` 协议对接成功的SSO客户端如下：
 
 | 客户端名称      | 对接协议名称   | 参考文档                   |
-|:-----------|:---------|--------------------|
-| Grafana    | OAuth2.0 | [参考文档](#Grafana)      |
-| Jenkins    | CAS3.0   | [参考文档](#Jenkins)      |
-| Zabbix     | SAML2    | [参考文档](#Zabbix)       |
-| Minio      | OIDC     | [参考文档](#Minio)        |
-| GitLab     | OIDC     | [参考文档](#Gitlab)       |
-| JumpServer | OAuth2.0 | [参考文档](#Jumpserver)   |
-| Jira       | OAuth2.0 | [参考文档](#Jira)         |
-| Confluence | OAuth2.0 | [参考文档](#Confluence)   |
-| KubePi     | OIDC     | [参考文档](#KubePi)       |
-| 华为云        | SAML2    | [参考文档](#华为云) |
-| 阿里云        | SAML2    | [参考文档](#阿里云)       |
-| 腾讯云        | SAML2    | [参考文档](#腾讯云)      |
-| 天翼云        | SAML2    | [参考文档](#天翼云)        |
-| Rancher    | OIDC          | [参考文档](#Rancher)           |
-| 禅道         |          | 待测试          |
-| AWS        |          | 待测试            |
-| Harbor     | OIDC | [参考文件](#Harbor)  |
+|:-----------|:---------|------------------------|
+| Grafana    | OAuth2.0 | [参考文档](#Grafana)       |
+| Jenkins    | CAS3.0   | [参考文档](#Jenkins)       |
+| Zabbix     | SAML2    | [参考文档](#Zabbix)        |
+| Minio      | OIDC     | [参考文档](#Minio)         |
+| GitLab     | OIDC     | [参考文档](#Gitlab)        |
+| JumpServer | OAuth2.0 | [参考文档](#Jumpserver)    |
+| JumpServer | CAS3.0   | [参考文档](#JumpserverCAS) |
+| Jira       | OAuth2.0 | [参考文档](#Jira)          |
+| Confluence | OAuth2.0 | [参考文档](#Confluence)    |
+| KubePi     | OIDC     | [参考文档](#KubePi)        |
+| 华为云        | SAML2    | [参考文档](#华为云)           |
+| 阿里云        | SAML2    | [参考文档](#阿里云)           |
+| 腾讯云        | SAML2    | [参考文档](#腾讯云)           |
+| 天翼云        | SAML2    | [参考文档](#天翼云)           |
+| Rancher    | OIDC     | [参考文档](#Rancher)       |
+| 禅道         |          | 待测试                    |
+| AWS        |          | 待测试                    |
+| Harbor     | OIDC     | [参考文件](#Harbor)        |
 
 如果你有其它第三方系统需要对接可以提交 [Issue](https://github.com/yuyan075500/idsphere/issues 'Issue')。
 ## Grafana
@@ -172,7 +173,7 @@
    * SP EntityID：Zabbix 的 SP EntityID，与 Zabbix【认证】配置界面中的保持一致。
    * SP 证书：将 `sp.crt` 文件内容粘贴到此处。
 ## Jumpserver
-单点登录协议：OAuth2.0
+单点登录协议：OAuth2.0（仅 Jumpserver 企业版支持）
 1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 JumpServer 站点信息注册到 IDSphere 统一认证平台，配置如下所示：
 ![image](https://github.com/user-attachments/assets/2aeb4730-b4b4-4d39-b878-c9e67dd1f67c)
     * 站点名称：指定一个名称，便于用户区分。
@@ -198,6 +199,35 @@
    * 同步注销：不启用。
    * 总是更新用户信息：启用。
    * 用户属于映射：平台返回的字段有：`name`、`email`、`username`、`phone_number` 可根据实际需要填写。
+## JumpserverCAS
+单点登录协议：CAS3.0
+1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 JumpServer 站点信息注册到 IDSphere 统一认证平台，配置如下所示：
+![image](https://github.com/user-attachments/assets/2aeb4730-b4b4-4d39-b878-c9e67dd1f67c)
+    * 站点名称：指定一个名称，便于用户区分。
+    * 登录地址：JumpServer 的登录地址。
+    * SSO 认证：启用。
+    * 认证类型：选择 `CAS3.0`。
+    * 站点描述：描述信息。
+    * 回调地址：JumpServer 的回调地址，默认为：`http[s]://<address>[:<port>]/core/auth/cas/login/?next=%2Fui%2F`。
+2. **JumpServer 配置**：登录到 JumpServer 并进入【认证设置】，如下图所示：<br><br>
+![image](https://github.com/user-attachments/assets/4bf746a3-06d4-46df-abbd-7a801fa3bce5)<br><br>
+![image](https://github.com/user-attachments/assets/3eb2a5d0-1aa2-4152-9a93-161dd9d61d10)<br><br>
+   * CAS：选中，代表启用 CAS 认证。
+   * 服务端地址：
+   * 回调地址：
+   * 版本：固定值 `3`。
+   * 创建用户（如果不存在）：选中，如果登录的用户在 Jumpserver 中不存在则创建。
+   * 同步注销：取消选中，该功能不支持。
+   * 映射属性：参考如下配置：
+   ```json
+   {
+     "id": "uuid",
+     "phone_number": "phone",
+     "cas:user": "username",
+     "cas:attributes[email]": "email",
+     "cas:attributes[name]": "name"
+   }
+   ```
 ## Jira
 单点登录协议：OAuth2。
 1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 Jira 站点信息注册到 IDSphere 统一认证平台，配置如下所示：
