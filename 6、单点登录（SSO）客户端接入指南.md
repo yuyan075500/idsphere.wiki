@@ -212,8 +212,8 @@
 2. **JumpServer 配置**：登录到 JumpServer 并进入【认证设置】，如下图所示：<br><br>
 ![image](https://github.com/user-attachments/assets/1ae2c1e7-d5b6-4f2d-8176-67051f9aad9c)<br><br>
    * CAS：选中，代表启用 CAS 认证。
-   * 服务端地址：
-   * 回调地址：
+   * 服务端地址：`<IDSphere 统一认证平台访问地址>`。
+   * 回调地址：Jumpserver 登录地址。
    * 版本：固定值 `3`。
    * 创建用户（如果不存在）：选中，如果登录的用户在 Jumpserver 中不存在则创建。
    * 同步注销：取消选中，该功能不支持。
