@@ -1,525 +1,285 @@
-# 使用 CAS 3.0 协议
-| 接口名称 | 接口地址                  | 请求方法 | 请求参数                                                  | 请求参数类型 | 返回参数                                   | 
-|------|-----------------------|------|-------------------------------------------------------|--------|----------------------------------------|
-| 登录   | `/login`              | GET  | `service`：客户端应用回调地址，必选。                               | Query  | 在 `URL` 中携带 `ticket` 信息重定向至客户端指定的回调地址。 |
-| 票据授权 | `/p3/serviceValidate` | GET  | `service`：客户端应用回调地址，必选。<br>`ticket`：登录成功后获取到的票据信息，必选。 | Query  | `XML` 编码后的用户信息。                        |
+# 登录
+登录支持使用 [钉钉扫码登录](https://github.com/yuyan075500/idsphere/wiki/5%E3%80%81%E7%94%A8%E6%88%B7%E8%AE%A4%E8%AF%81#%E9%92%89%E9%92%89 "钉钉扫码配置")、[企业微信扫码登录](https://github.com/yuyan075500/idsphere/wiki/5%E3%80%81%E7%94%A8%E6%88%B7%E8%AE%A4%E8%AF%81#%E4%BC%81%E4%B8%9A%E5%BE%AE%E4%BF%A1 "企业微信扫码配置")、[飞书扫码登录](https://github.com/yuyan075500/idsphere/wiki/5%E3%80%81%E7%94%A8%E6%88%B7%E8%AE%A4%E8%AF%81#%E9%A3%9E%E4%B9%A6 "飞书扫码配置")、[OpenLDAP 账号密码登录](https://github.com/yuyan075500/idsphere/wiki/5%E3%80%81%E7%94%A8%E6%88%B7%E8%AE%A4%E8%AF%81#openldap "OpenLDAP 配置")和[Windows AD 账号密码登录](https://github.com/yuyan075500/idsphere/wiki/5%E3%80%81%E7%94%A8%E6%88%B7%E8%AE%A4%E8%AF%81#windows-ad "Windows AD配置") 登录。登录页面支持个性化配置，隐藏或显示必要的登录选项，可以参考 [前端配置指南](https://github.com/yuyan075500/ops-web "前端配置")。
+## 用户登录策略
+✅支持，🟡敬请期待，❌不支持
 
-认证成功后返回的用户信息包含：`id`、`email`、`name`、`phone_number`和`username`。
-# 使用 OAuth 2 协议
+| 登录方法          | 本地登录 | 双因素认证 | SSO 登录 | [NGINX 鉴权](https://github.com/yuyan075500/idsphere/wiki/7%E3%80%81Nginx-%E4%BB%A3%E7%90%86%E9%89%B4%E6%9D%83 "NGINX鉴权") |
+|:--------------|:-----|:------|:-------|:------------------------------------------------------------------------------------------------------------------------|
+| 本地账号          | ✅    | ✅     | ✅      | ✅                                                                                                                       |
+| Windows AD 账号 | ✅    | ✅     | ✅      | ✅                                                                                                                       |
+| OpenLDAP 账号   | ✅    | ✅     | ✅      | ✅                                                                                                                       |
+| 钉钉扫码          | ✅    | ❌     | ✅      | 🟡                                                                                                                      | 
+| 企业微信扫码        | ✅    | ❌     | ✅      | 🟡                                                                                                                      | 
+| 飞书扫码          | ✅    | ❌     | ✅      | 🟡                                                                                                                      | 
 
-| 接口名称     | 接口地址                         | 请求方法        | 请求参数                                                                                                                                                                                                         | 请求参数类型 | 返回参数                                                                                                                                                                                                                              |
-|----------|------------------------------|-------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 登录       | `/login`                     | GET         | `response_type`：授权类型，固定值 `code`，必选。<br>`client_id`：客户端ID，从 IDSphere 统一认证平台获取，必选。<br>`redirect_uri`：客户端应用回调地址，必选。<br>`state`：状态码，由客户端指定任意值，请求成功后原样返回，必选。<br>`scope`：授权范围，固定值 `openid`，必选。                     | Query  | 在 `URL` 中携带 `code` 和 `state` 信息，重定向至客户端应用指定的回调地址，如：<br>`https://a.com/callback?code=xxxxxx&state=xxxxxx`                                                                                                                          |
-| 获取 Token | `/api/v1/sso/oauth/token`    | POST        | `grant_type`：授权类型，固定值 `authorization_code`，必选。<br>`client_id`：客户端ID，从 IDSphere 统一认证平台获取，必选。<br>`redirect_uri`：授权成功后的回调地址，必选。<br>`client_secret`：客户端Secret，从 IDSphere 统一认证平台获取，必选。<br>`code`：登录成功后获取到的授权码，必选。 | Body   | 返回 `Token` 信息，如：<br><pre><code>{<br>  "id_token": "",<br>  "access_token": "",<br>  "token_type": "bearer",<br>  "expires_in": 3600,<br>  "scope": "openid"<br>}</code></pre>`id_token` 和 `access_token` 都是采用 `JWT` 格式生成的`Token`。 |
-| 获取用户信息   | `/api/v1/sso/oauth/userinfo` | GET<br>POST | 在请求头中携带 `Authorization` 字段，值为`Bearer <access_token>`，必选。                                                                                                                                                     | Header | JSON格式用户信息。                                                                                                                                                                                                                       |
+# 用户管理
+## 用户管理
+功能菜单：【用户管理】-【用户管理】，如下图所示：
+![image](https://github.com/user-attachments/assets/09e41b7b-01c7-4060-88f4-c119a7962ac3)
+### 创建用户
+点击【新增】可创建一个本地用户，如下图所示：
+![image](https://github.com/user-attachments/assets/1a25e35c-e7f3-47c9-a34d-49ba7e156ebb)
+* 用户名：登录的用户名，如：lisi
+* 姓名：用户姓名，如：李四
+* 邮箱地址：邮箱地址。
+* 手机号：手机号。
+* 企业微信 ID：用于企业微信扫码登录，需要完成 [企业微信扫码](https://github.com/yuyan075500/idsphere/wiki/5%E3%80%81%E7%94%A8%E6%88%B7%E8%AE%A4%E8%AF%81#%E4%BC%81%E4%B8%9A%E5%BE%AE%E4%BF%A1 "企业微信扫码") 相关配置。
+* 天翼云 ID：在 SSO 认证时，用于登录天翼云，参考 [天翼云配置](https://github.com/yuyan075500/idsphere/wiki/6%E3%80%81%E5%8D%95%E7%82%B9%E7%99%BB%E5%BD%95%EF%BC%88SSO%EF%BC%89%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%8E%A5%E5%85%A5%E6%8C%87%E5%8D%97#%E5%A4%A9%E7%BF%BC%E4%BA%91 "天翼云配置")。 
+* 用户密码：用户密码，密码复杂度策略受【系统设置】-【系统配置】-【用户密码策略】影响。
+### 用户同步
+点击【用户同步】可实现将 Windows AD 或 OpenLDAP 中的用户同步到本地，在此之前需要完成 [Windows AD](https://github.com/yuyan075500/idsphere/wiki/5%E3%80%81%E7%94%A8%E6%88%B7%E8%AE%A4%E8%AF%81#windows-ad "Windows AD配置") 或 [OpenLDAP](https://github.com/yuyan075500/idsphere/wiki/5%E3%80%81%E7%94%A8%E6%88%B7%E8%AE%A4%E8%AF%81#openldap "OpenLDAP 配置") 的配置。
 
-认证成功后返回的用户信息包含：`id`、`email`、`name`、`phone_number`、`username` 和 `sub`。
-# 使用 OIDC 协议
-`OIDC` 客户端接入参考 `OAuth2.0` 协议接入指南，另外 IDSphere 统一认证平台提供了专属 `OIDC` 配置信息接口，接口地址为：`/.well-known/openid-configuration`。<br><br>
-使用 `OIDC` 协议接入，用户授权成功后获取的 JWT Token 的 Claims 信息如下：
-```shell
-{
-    "id": <用户ID>,
-    "name": "<用户姓名>",
-    "username": "<用户名>",
-    "azp": "<ClientID>",
-    "policy": "readwrite",
-    "nonce": "<授权时传入的nonce参数>",
-    "iss": "<externalUrl>",
-    "sub": "user-<用户ID>",
-    "aud": [
-        "<ClientID>"
-    ],
-    "exp": <过期时间>,
-    "nbf": <生效时间>,
-    "iat": <签发时间>
-}
-```
-**注意**：使用 OIDC 协议需要确保【系统设置】-【系统配置】-【站点基本配置】中的访问站点 URL 配置正确。
-# 使用 SAML 2 协议
-`SAML2` 客户端（SP）接入时所需要信息可以通过 IDSphere 统一认证平台的 `IDP` 元数据接口地址获取，接口地址为：`/api/v1/sso/saml/metadata`，用户授权成功后返回的用户信息如下：
+推荐配置 [定时任务](#定时任务) 实现用户同步，用户同步以 `username` 为唯一键，同步规则如下：
 
-| 属性值                              | 属性描述                                   |
-|----------------------------------|----------------------------------------|
-| name                             | 姓名                                     |
-| username                         | 用户名                                    |
-| email                            | 邮箱地址                                   |
-| phone_number                     | 电话号码                                   |
-| IAM_SAML_Attributes_xUserId      | 华为云专属，IAM 用户名                          |
-| IAM_SAML_Attributes_redirect_url | 华为云专属，登录成功后的跳地址                        |
-| IAM_SAML_Attributes_domain_id    | 华为云专属，配置 IDP（身份提供商）时，自动生成的 `domain_id` |
-| IAM_SAML_Attributes_idp_id       | 华为云专属，创建的 IDP（身份提供商）名称                 |
-| nickName                         | 天翼云专属，IAM 用户姓名                         |
-| accountId                        | 天翼云专属，账号 ID                            |
-| userId                           | 天翼云专属，IAM 用户 ID                        |
-| idpId                            | 天翼云专属，IDP（身份提供商）ID                     |
+| OpenLDAP 或 Windows AD | IDSphere 统一认证平台 | 动作   |
+|-----------------------|-----------------|------|
+| 有                     | 没               | 创建   |
+| 有                     | 有               | 更新   |
+| 没有                    | 有               | 本地禁用 |
+### 密码重置
+点击用户右侧的【更多】-【用户密码重置】按钮，重置用户密码，如下图所示：
+![image](https://github.com/user-attachments/assets/f8d6ca68-cd55-4fca-8e0d-4cae53dba211)
+如果用户来源为 LDAP，那么会重置源端（Windows AD 或 OpenLDAP）的用户密码，需要确保 Bind 用户拥有足够的权限，可参考 [Windows AD](https://github.com/yuyan075500/idsphere/wiki/5%E3%80%81%E7%94%A8%E6%88%B7%E8%AE%A4%E8%AF%81#windows-ad "Windows AD配置") 或 [OpenLDAP](https://github.com/yuyan075500/idsphere/wiki/5%E3%80%81%E7%94%A8%E6%88%B7%E8%AE%A4%E8%AF%81#openldap "OpenLDAP 配置") 的配置。
+### MFA 验证码重置
+如果用户不记得 MFA 验证码，可以点击用户右侧的【更多】-【MFA 验证码重置】按钮，重置用户的 MFA 实现重新扫码。
+## 分组管理
+功能菜单：【用户管理】-【分组管理】，如下图所示：
+![image](https://github.com/user-attachments/assets/5fa9e8b8-eebe-49fc-a8cd-aa4380af9925)
+### 创建分组
+点击【新增】可创建一个分组，如下图所示：
+![image](https://github.com/user-attachments/assets/d497cd3e-4fbe-4004-bb09-b21b8b7590f1)
+* 分组名称：如：普通用户、研发部、外部用户等便于识别的名称。
+* 角色分组：如果需要对用户进行系统功能授权，则需要创建角色分组才能进行权限分配。
+### 分组用户管理
+点击分组右侧的【更多】-【用户管理】按钮，可以管理分组内的用户，如下图所示：
+![image](https://github.com/user-attachments/assets/98f62a34-542e-4056-9a48-bcfeb56d303e)
+### 分组权限管理
+点击分组右侧的【更多】-【权限管理】按钮，可以管理角色分组的权限，如下图所示：
+![image](https://github.com/user-attachments/assets/f1b421d3-e1ac-4ebb-a68b-de5f9468970e)
+系统权限采用 `RBAC` 模式实现，需要将用加入到角色分组，给角色分组分配权限。权限又可细分为菜单权限和接口权限，可按实际需求灵活配置。
+# 资产管理
+## 账号管理
+功能菜单：【资产管理】-【账号管理】，如下图所示：
+![image](https://github.com/user-attachments/assets/da20386c-08ef-48e9-acc6-1f421084c97c)
+### 创建账号
+点击【新增】可创建一个账号，如下图所示：
+![image](https://github.com/user-attachments/assets/9c37cb34-1965-4261-bdb8-1153e8e19c66)
+* 账号名称：用于识别账号用途。
+* 登录方式：主要用于识别如何使用该账号，如：网页登录、APP登录、SSH 协议登录等。
+* 登录地址：建议将协议、主机、端口和路径都写完整，如：https://sso.idsphere.cn:8080。
+* 登录用户名：登录的用户名。
+* 登录密码：登录的密码，密码在数据库中采用密钥对加密存储。
+* 备注：其它描述信息。
+### 获取密码
+点击【获取密码】可获得此账号对应的明文密码，如下图所示：
+![image](https://github.com/user-attachments/assets/78726c45-3cf3-4a49-8886-5dcb1f03b828)
+为确保安全，要求在获取密码前进行双因素认证，可以使用短信或 MFA 验证码，请参考 [短信配置](#短信配置) 和 [开启 MFA](#安全设置)。
+### 修改密码
+点击账号右侧的【更多】-【修改密码】按钮，可以修改此账号在数据库中存在的密码。
+### 账号分享
+点击账号右侧的【更多】-【账号分享】按钮，可以将账号分享给该系统中的用户，如下图所示：
+![image](https://github.com/user-attachments/assets/8d3b049e-f5cf-4269-a62b-114f53689091)
+分享的用户可以看到此账号并可以获取密码，无法进行其它任何操作。
+### 账号移交
+点击账号右侧的【更多】-【账号移交】按钮，可以将账号的管理权移交给系统中的其它用户，如下图所示：
+![image](https://github.com/user-attachments/assets/9916cff3-8195-4a63-a1cc-d7b45ae1b4ac)
+* 用户：选择要迁移的目标用户。
 
-**注意**：使用 OIDC 协议需要确保【系统设置】-【系统配置】-【站点基本配置】中的访问站点 URL 配置正确。
-# 已通过测试的客户端列表
-通过 `CAS3.0`、`OAuth2.0`、`SAML2`、`OIDC` 协议对接成功的SSO客户端如下：
+**注意**：移交后如果你不在被分享的用户列表，那么你将无法查看此账号。
+### 账号导入
+点击【导入】可将 Excel 中的账号导入到系统，如下图所示：
+![image](https://github.com/user-attachments/assets/8066824b-474c-45fe-a759-dcab756a38fa)
+### 账号下载
+点击【下载】可将选中的账号下载到本地 Excel，下载到 Excel 中的的账号不支持导出密码字段。
+## 站点管理
+功能菜单：【资产管理】-【站点管理】，如下图所示：
+![image](https://github.com/user-attachments/assets/8db2690d-d30a-4858-a064-c067bc3f44db)
+站点管理功能用于 SSO 客户端的注册和企业信息化站点的统一管理，以实现企业站点导航，可以访问 `<IDSphere 统一认证平台访问地址>/sites` 直达导航页。
+### 创建站点分组
+点击【新增分组】可创建站点分组，如下图所示：
+![image](https://github.com/user-attachments/assets/b5158f41-ea2e-4ff0-b1c3-25585e128beb)
+* 分组名称：对相同类型的站点进行归类，分组名称如：信息化、研发、IT、测试、生产环境、测试环境等，可按自己的想法分类。
+### 创建站点（注册站点）
+点击站点分组右侧的【新增站点】按钮，
+![image](https://github.com/user-attachments/assets/04998424-be0d-4c25-8246-78a2ae432262)
+* 站点名称：用于识别站点用途。
+* 登录地址：站点登录地址，通常是一个 URL。
+* SSO 认证：如果此站点需要接入 SSO，那么就需要启动，并选择相对应的认证类型以及其它相关配置。
+* 认证类型：按实际选择，如果使用 OIDC 协议，那么选择 OAuth2即可。
+* 站点描述：站点的描述信息，不宜过长，将在站点导航中显示。
+* 回调地址：站点回调地址，是由 SSO 客户端提供
+* 帮助文档：站点帮助文档，通常是一个 URL，在站点导航中点击可以跳转至此地址。
+* SP Metadata URL：如果 SSO 的类型是 SAML2，那么这里可以填写 SP 的 Metadata URL（需要 SP 提供），可用于自动加载 SP 证书和 SP EntityID。如果 SP 没有 Metadata URL，那么就需要手动填写。
+* SP 证书：如果 SSO 的类型是 SAML2，填写 SP 的证书。
+* SP EntityID：如果 SSO 的类型是 SAML2，填写 SP 的EntityID。
+* 站点图标：可以上传站点的个性化图标，在站点导航中显示。
+### 站点用户授权
+展开分组，点击站点右侧的【更多】-【用户授权】按钮，如下图所示：
+![image](https://github.com/user-attachments/assets/83773bd1-30b5-4194-9261-ed9a32c16937)
+站点用户授权仅在站点作为 SSO 客户端接入了 IDSphere 统一认证平台时生效，未授权的用户无法访问站点。也可以在站点对应的表格（行）中开启【允许所有用户访问】，这样就不需要单独用户授权，只要是系统中的用户就都可以访问。
+### 站点标签
+展开分组，点击站点右侧的【更多】-【站点详细】按钮，如下图所示：
+![image](https://github.com/user-attachments/assets/5b44bd25-7ee5-4b6c-bd9d-b50b8fa07328)
+站点标签将在站点导航页面会显示。
+### 站点详情
+展开分组，点击站点右侧的【更多】-【站点标签】按钮，如下图所示：
+![image](https://github.com/user-attachments/assets/29f901bf-5d2e-40d9-b564-df3b858d1bc5)
+在站点详情可以获取站点的 `Client ID` 和 `Client Secret`，每一个站点创建时都会分配，当站点作为 SSO 客户端接入 IDSphere 统一认证平台，并且使用 OAuth2 或 OIDC 协议时会使用到。
+# 域名管理
+一站式域名、证书管理
+## 域名管理
+功能菜单：【域名管理】-【域名管理】，如下图所示：
+![image](https://github.com/user-attachments/assets/a700cba0-5c6b-4f87-91ad-d08e554d3d5a)
+### 新增域名服务提供商
+在开始前必须新增一个域名服务提供商，一般为域名注册时的服务商，如：华为云、阿里云、腾讯云等，点击域名服务提供商右侧的【新增】按钮新增域名服务提供商，如下图所示：
+![image](https://github.com/user-attachments/assets/849e9bc6-2bbe-418f-a80a-8225939bc192)
+* 服务商名称：用于用户区分。
+* 服务商类型：根据实际情况选择。
+* AccessKey：可以为空，用于域名同步和域名解析修改。
+* SecretKey：可以为空，用于域名同步和域名解析修改。
+* 自动同步：如果禁用，在执行域名同步定时任务时不会同步该域名服务提供商下面的域名信息。
+* 账号名：域名服务商为华为云时，且需要实现域名自动同步和域名解析修改时需要填写。
+* IAM用户名：域名服务商为华为云时，且需要实现域名自动同步和域名解析修改时需要填写。
+* IAM用户密码：域名服务商为华为云时，且需要实现域名自动同步和域名解析修改时需要填写。
+### 域名服务提供商域名同步
+域名同步功能目前仅服务商类型为华为云、阿里云和腾讯云支持，可以 [定时任务](#定时任务) 自动同步和手工同步：
+* 手工同步：点击域名服务提供商右侧的【同步】按钮即可自动同步该服务商下的域名记录到本地数据库。
+* 自动同步：需要配置 [定时任务](#定时任务) 实现，在新增定时任务时内置方法选择【域名服务提供商域名同步】即可，并确保在创建域名服务提供商时开启了自动同步。
+### 域名服务提供商删除
+点击域名服务提供商右侧的【删除】按钮即可删除该域名服务提供商，如果该域名服务提供商下有绑定的域名则需要先删除相关域名。
+### 新增域名
+如果服务商类型支持为阿里云、阿里云或腾讯云，建议采用同步功能实现域名的同步，如果为其它服务商则需要在本地手动建立域名相关信息，表格上方的【新增】按钮，如下图所示：
+![image](https://github.com/user-attachments/assets/70354a5f-5e67-4c77-bd37-d13851e30aaa)
+* 域名：一定要确保到期时间与域名服务提供商上面的保持一至。
+* 注册时间：一定要确保到期时间与域名服务提供商上面的保持一至。
+* 到期时间：一定要确保到期时间与域名服务提供商上面的保持一至。
+* 服务提供商：选择域名所属的域名服务提供商。
+### 域名删除
+点击表格中记录右侧的【删除】按钮即可从本地数据库中删除该域名记录，不会从域名服务提供商删除此域名。
+### DNS 解析
+域名解析功能仅服务商类型为华为云、阿里云和腾讯云支持，域名解析记录不会在本地数据库中存储，采取的是SDK请求域名服务提供商获取实时信息。点击表格中记录右侧的【DNS 解析】按钮即可进入 DNS 解析管理界面，可以DNS解析的添加、删除、禁用、启用和修改相关操作，如下图所示：
+![image](https://github.com/user-attachments/assets/94309dbf-0f4a-4097-9ea4-d604113a3f91)
+注意：域名解析目前仅支持A记录、CNAME记录、TXT记录和MX记录的相关操作。
+### 域名定期自动同步
+可以配合 [定时任务](#定时任务) 实现域名定期自动同步，在新增定时任务时内置方法选择【域名服务提供商域名同步】即可。
+### 域名过期通知
+可以配合 [定时任务](#定时任务) 实现域名过期通知，，在新增定时任务时内置方法选择【过期和即将过期域名提醒】即可。
+## 证书管理
+功能菜单：【域名管理】-【证书管理】，如下图所示：
+![1745389696809](https://github.com/user-attachments/assets/944f6b1e-b9a5-4ef9-a7ce-1c3be533616f)
+### 上传证书
+点击【本地上传】按钮即可从本地文件中上传 SSL 证书，如下图所示：
+![image](https://github.com/user-attachments/assets/b8444a26-537f-4223-b638-88c12dc0f2a4)
+* 证书类型：按实际选择。
+* 服务器类型：目前仅支持 Nginx。
+* 证书：粘贴证书内容和选择文件上传。
+* 私钥：粘贴私钥内容和选择文件上传。
+注意：证书上传完成后会自动检测证书绑定的域名、申请时间和过期时间。
+### 免费申请
+由于 SDK 的高度自动化要求，现只有域名服务商类型为华为云、阿里云和腾讯云支持，点击【免费申请】按钮即可打开证书申请表单，如下图所示：
+![image](https://github.com/user-attachments/assets/10ef3f24-64b6-4667-90e3-0afd63b94825)
+* 证书平台：仅支持 Let`s Encrypt。
+* 加密算法：仅支持 RAS-2048。
+* 域名提供商：选择在【域名管理】中新增的域名服务提供商。
+* 申请域名：选择域名提供商后会自动加载该域名提供商下可用的所有域名，在这里需要输入和选择申请证书关联的域名信息。
+* 邮箱地址：如果当前登录 IDSphere 统一认证系统的用户有绑定邮箱则这里可以为空。
+点击【确定】后会返回到主页面，这里需要等待几分钟即可完成证书的申请，如果异常可以查看后端服务日志检查原因。
+### 证书过期通知
+可以配合 [定时任务](#定时任务) 实现证书过期通知，，在新增定时任务时内置方法选择【过期和即将过期证书提醒】即可。
+## 站点监控
+功能菜单：【域名管理】-【站点管理】，如下图所示：
+![image](https://github.com/user-attachments/assets/4dfc1f4d-0d25-4dc4-a113-6d1d20ec0bfb)
+### 创建监控站点
+点击【新增】，如下图所示：
+![image](https://github.com/user-attachments/assets/dbadfe52-5ba4-4707-a574-1a80bc24620b)
+* 站点名称：对站点的描述。
+* 域名：填写站点对应的域名。
+* 接口路径：填写获取证书对应的接口，默认不带任何路径，如果默认路径无法获取证书则需要填写一个可以获取到证书的路径。
+* HTTPS 端口：如果站点使用的 HTTPS 端口非 443，则这里需要更改为实际的端口。
+* 自定义 IP：针对特殊应用场景，默认在请求域名时默认是向 DNS 解析出来的 IP 发起请求，如果有特殊需求，这里可以向指定的 IP 发起请求。
+### HTTPS 证书过期通知
+可以配合 [定时任务](#定时任务) 实现 HTTPS 站点证书过期通知，，在新增定时任务时内置方法选择【HTTPS 站点证书异常提醒】即可。
+# 日志审计
+## 登录日志
+功能菜单：【日志审计】-【登录日志】，如下图所示：
+![image](https://github.com/user-attachments/assets/ccac2bfa-6a0f-4547-9dd0-0ce213ccac49)
+PS：系统使用 GeoLite2-City 地址库校验客户端 IP 的所有城市，如果前端代理使用了负载均衡器或 Nginx 等，请确保客户端真实 IP 进行了透传，否则无法获取。
+## 短信记录
+功能菜单：【日志审计】-【短信记录】，如下图所示：
+![image](https://github.com/user-attachments/assets/bf7d8a82-d1a7-4b5c-8f8d-531e60152323)
+在此记录了用户发送短信所有记录，如果短信提供商为阿里云，可以手动点击【刷新】获取短信最新的发送状态，华为云可以自动回调实现短信发送状态更新。
+## 操作日志
+功能菜单：【日志审计】-【操作日志】，如下图所示：
+![image](https://github.com/user-attachments/assets/761e1fb1-b1f5-44ea-9b54-dc4b38f6cec5)
+PS：仅记录了删除、修改和新增操作，对应的请求方法为DELETE、PUT和POST，另外在请求和返回的数据中已经对敏感数据进行了过滤。
+# 系统设置
+## 菜单管理
+功能菜单：【系统设置】-【菜单管理】，如下图所示：
+![image](https://github.com/user-attachments/assets/6fa40186-5fbc-4d10-838f-ace52d32ea24)
+这里仅展示了系统菜单和接口相关的配置信息，无法进行新增、修改、删除等操作。
+## 定时任务
+功能菜单：【系统设置】-【定时任务】，如下图所示：
+![image](https://github.com/user-attachments/assets/39b9c7a9-5a12-49ae-bbb5-22661022a904)
+定时任务仅持：
+1. 用密码过期提醒。
+2. 用户同步。
+3. 域名服务提供商域名同步。
+4. 过期域名通知。
+5. 过期证书通知。
+6. HTTPS 站点证书过期通知。
+以上定时任务类型在新建定时任务的时候选择对应的内置方法即可。
+### 密码过期提醒
+密码过期提醒默认以邮件的方式，需要配置 [发件服务器](#邮件配置)，过期前多少天进行提醒的可以在【系统设置】-【系统配置】-【用户密码策略】中进行配置。用户密码到期可以访问 `` 自行进行密码重置，重置后会更新密码失效时间。
 
-| 客户端名称      | 对接协议名称   | 参考文档                   |
-|:-----------|:---------|------------------------|
-| Grafana    | OAuth2.0 | [参考文档](#Grafana)       |
-| Jenkins    | CAS3.0   | [参考文档](#Jenkins)       |
-| Zabbix     | SAML2    | [参考文档](#Zabbix)        |
-| Minio      | OIDC     | [参考文档](#Minio)         |
-| GitLab     | OIDC     | [参考文档](#Gitlab)        |
-| JumpServer | OAuth2.0 | [参考文档](#Jumpserver)    |
-| JumpServer | CAS3.0   | [参考文档](#JumpserverCAS) |
-| Jira       | OAuth2.0 | [参考文档](#Jira)          |
-| Confluence | OAuth2.0 | [参考文档](#Confluence)    |
-| KubePi     | OIDC     | [参考文档](#KubePi)        |
-| 华为云        | SAML2    | [参考文档](#华为云)           |
-| 阿里云        | SAML2    | [参考文档](#阿里云)           |
-| 腾讯云        | SAML2    | [参考文档](#腾讯云)           |
-| 天翼云        | SAML2    | [参考文档](#天翼云)           |
-| Rancher    | OIDC     | [参考文档](#Rancher)       |
-| 禅道         |          | 待测试                    |
-| AWS        |          | 待测试                    |
-| Harbor     | OIDC     | [参考文件](#Harbor)        |
+**注意**：密码过期提醒邮件在发送的时候依赖需要获取 IDSphere 统一认证平台 [站点访问 URL](#基本配置)，用于向用户推送重置密码链接，请务必配置正确。
+## 系统配置
+功能菜单：【系统设置】-【系统配置】。
+### 基本配置
+功能菜单：【系统设置】-【系统配置】-【站点基本配置】，如下图所示：
+![image](https://github.com/user-attachments/assets/839e6769-6cde-4b74-9f73-f8fc3a45e763)
+* 访问站点 URL：请务必确保此地址正确，影响系统回调、SSO以及密码过期通知等相关功能。
+* Swagger 接口文档：生产环境建议关闭，此配置修改后需要重启后端服务生效。
+* 站点 Logo：仅影响系统登录成功后左上角的 Logo。
+### 安全设置
+功能菜单：【系统设置】-【系统配置】-【安全设置】，如下图所示：
+![image](https://github.com/user-attachments/assets/78d7e449-b699-4604-a2e5-370ad25c3e71)
+* 双因素认证：建议开启。
+* 提供商名称：身份验证器扫码后的名称。
+* 安全密钥：用于 CAS 3.0 票据签名。
+* Token 有效期：用户登录成功后发放的 JWT Token 有效期。
+### LDAP 设置
+功能菜单：【系统设置】-【系统配置】-【LDAP 设置】
+参考 [OpenLDAP 认证](https://github.com/yuyan075500/idsphere/wiki/5%E3%80%81%E7%94%A8%E6%88%B7%E8%AE%A4%E8%AF%81#openldap "OpenLDAP 认证") 或 [Windows AD 认证](https://github.com/yuyan075500/idsphere/wiki/5%E3%80%81%E7%94%A8%E6%88%B7%E8%AE%A4%E8%AF%81#windows-ad "Windows AD 认证")
+### 密钥证书管理
+功能菜单：【系统设置】-【系统配置】-【密钥证书管理】，如下图所示：
+![image](https://github.com/user-attachments/assets/61f80fe6-cbd1-4679-8d20-426b5f5b8c3e)
+生产环境请务必更改成自己的证书，避免造成敏感信息泄露。
+### 用户密码策略
+功能菜单：【系统设置】-【系统配置】-【用户密码策略】，如下图所示：
+![image](https://github.com/user-attachments/assets/1254c7f6-8337-42a9-a230-44e0d0becf77)
+* 密码有效期：仅对来源来本地的用户有效，来源为 ldap 的用户受 Windows AD 或 OpenLDAP的配置影响。
+* 密码最小长度：建议不小于8位。
+* 密码复杂度：建议包含至少三种字符。
+* 密码提醒：密码在到期前多少天提醒，需要配置 [定时任务](#定时任务) 和 [邮件](#邮件配置)。
 
-如果你有其它第三方系统需要对接可以提交 [Issue](https://github.com/yuyan075500/idsphere/issues 'Issue')。
-## Grafana
-单点登录协议：OAuth2.0
-1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 Grafana 站点信息注册到 IDSphere 统一认证平台，配置如下所示：
-![image](https://github.com/user-attachments/assets/d4dc8864-8ba8-404c-8dfa-229a4e11ed54)
-    * 站点名称：指定一个名称，便于用户区分。
-    * 登录地址：Grafana 的登录地址。
-    * SSO认证：启用。
-    * 认证类型：选择 `OAuth2`。
-    * 站点描述：描述信息。
-    * 回调地址：Grafana 的回调地址，默认为：`http[s]://<address>[:<port>]/login/generic_oauth`。
-2. **Grafana 配置修改**：编辑 `grafana.ini` 配置文件，修改的配置项如下所示：<br><br>
-    ```shell
-    [server]
-    # Grafana 登录相关配置
-    protocol = http
-    http_port = 3000
-    domain = 192.168.200.21
-    
-    [auth]
-    # 禁用登录页面，禁用后可以自动跳转至 IDSphere 统一认证平台
-    disable_login_form = true
-    # 允许通过电子邮件查找用户（唯一标识）
-    oauth_allow_insecure_email_lookup = true
-    
-    [auth.generic_oauth]
-    # 开启 OAuth 认证
-    enabled = true
-    # OAuth 认证的名称，便于用户区分
-    name = IDSphere 统一认证平台
-    # 允许自动注册用户
-    allow_sign_up = true
-    # 开启自动登录
-    auto_login = true
-    # client_id，在 IDSphere 统一认证平台 Grafana 站点详情中获取
-    client_id = tYOvydGyamAQUTcZ
-    # client_secret，在 IDSphere 统一认证平台 Grafana 站点详情中获取
-    client_secret = GXQzHtPSDAHIKRHuFHpSHarKQjDIIXmG
-    # 固定值
-    scopes = openid
-    # OAuth2 登录接口
-    auth_url = <IDSphere 统一认证平台访问地址>/login
-    # OAuth2 获取 Token 接口
-    token_url = <IDSphere 统一认证平台访问地址>/api/v1/sso/oauth/token
-    # OAuth2 获取用户信息接口
-    api_url = <IDSphere 统一认证平台访问地址>/api/v1/sso/oauth/userinfo
-    ```
-## Jenkins
-单点登录协议：CAS3.0
-1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 Jenkins 站点信息注册到 IDSphere 统一认证平台，配置如下所示：
-![image](https://github.com/user-attachments/assets/6fa91a92-1efc-406c-9d95-82b5f1b00567)
-   * 站点名称：指定一个名称，便于用户区分。
-   * 登录地址：Jenkins 的登录地址。
-   * SSO 认证：启用。
-   * 认证类型：选择 `CAS3.0`。
-   * 站点描述：描述信息。
-   * 回调地址：Jenkins 的回调地址，默认为：`http[s]://<address>[:<port>]/securityRealm/finishLogin`。
-2. **插件安装**：登录到 Jenkins 并进入【系统管理】-【插件管理】，如下图所示：<br><br>
-![image](https://github.com/user-attachments/assets/9d1fb87b-145b-4521-accd-19012ac5923c)<br><br>
-选中箭头指示的 `CAS` 插件，点击右上角的【安装】，安装完成重启 Jenkins 即可。
-3. **插件配置**：登录到 Jenkins 并进入【系统管理】-【全局安全配置】，如下图所示：<br><br>
-![image](https://github.com/user-attachments/assets/eafe4980-d740-4839-9a2f-e446079f20d9)
-   * 安全域：选择 `CAS`。
-   * CAS Server URL：CAS认证地址，为 IDSphere 统一认证平台访问地址，不需要带任何路径。
-   * CAS Protocol：选择 `CAS 3.0`。
-   * Full Name Attribute：更改为 `name`。
-   * Email Attribute：更改为 `email`。<br><br>
-    **注意**：如果 IDSphere 统一认证平台的用户登录到 Jenkins 后，若用户姓名显示为乱码，引起该问题有可能是 Jenkins 在启动时 `JAVA_OPTS` 要指定使用 `UTF-8` 编码。
-## Zabbix
-单点登录协议：SAML2
-1. **创建密钥和证书**：此证书和密钥用于 Zabbix，可以使用 [在线生成工具](https://www.qvdv.net/tools/qvdv-csrpfx.html "在线生成工具") 创建，建议将证书有效期设置为10年，不设置密码，创建完成后需要下载 CRT 证书和私钥并按以下名称命名：
-   * sp.key：私钥。
-   * sp.crt：证书。
-2. **获取 IDP 证书**：IDP 的证书在 IDSphere 统一认证平台的【系统设置】-【系统配置】-【密钥证书管理】中获取，需要将此证书保存为 `idp.crt` 文件。
-3. **上传密钥和证书**：将 `sp.key`、`sp.crt`、`idp.crt` 上传到 Zabbix 站点部署的 `ui/conf/certs/` 目录下，如果 `zabbix.conf.php` 中指定了自定义路径，那么就上传到指定的路径。
-4. **Zabbix 单点登录配置**：登录到 Zabbix，进入【认证】配置界面，如下图所示：<br><br>
-![image](https://github.com/user-attachments/assets/4bf24bc7-f1d2-4087-971b-d7241d9039f0)<br><br>
-   * 启用 SAML 身份验证：选中复选框以启用 SAML 身份验证。
-   * IDP 实体 ID：IDP 的唯一标识符，此处为 IDSphere 统一认证平台访问地址，不需要带任何路径。
-   * SSO 服务 URL：用户登录时被重定向到的 URL，此处为：`<IDSphere 统一认证平台访问地址>/login`。
-   * Username attribute：固定值 `username`。
-   * SP entity ID：通常为 Zabbix 的访问地址，如：`http[s]://<address>[:<port>]`。
-   * SP name ID format：固定值 `urn:oasis:names:tc:SAML:2.0:attrname-format:unspecified`。
-其它选项按图示配置即可，也可以参考 [官方文档](https://www.zabbix.com/documentation/6.0/zh/manual/web_interface/frontend_sections/administration/authentication#advanced-settings "官方文档") 进行其它配置。
-5. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 Zabbix 站点信息注册到 IDSphere 统一认证平台，配置如下所示：
-![1736910873764](https://github.com/user-attachments/assets/b5b9a997-16ab-46a9-8e4d-5917e43003d2)
-   * 站点名称：指定一个名称，便于用户区分。
-   * 登录地址：Zabbix 的登录地址。
-   * SSO 认证：启用。
-   * 认证类型：选择 `SAML2`。
-   * 站点描述：描述信息。
-   * SP EntityID：Zabbix 的 SP EntityID，与 Zabbix【认证】配置界面中的保持一致。
-   * SP 证书：将 `sp.crt` 文件内容粘贴到此处。
-## Jumpserver
-单点登录协议：OAuth2.0（仅 Jumpserver 企业版支持）
-1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 JumpServer 站点信息注册到 IDSphere 统一认证平台，配置如下所示：
-![image](https://github.com/user-attachments/assets/2aeb4730-b4b4-4d39-b878-c9e67dd1f67c)
-    * 站点名称：指定一个名称，便于用户区分。
-    * 登录地址：JumpServer 的登录地址。
-    * SSO 认证：启用。
-    * 认证类型：选择 `OAuth2`。
-    * 站点描述：描述信息。
-    * 回调地址：JumpServer 的回调地址，默认为：`http[s]://<address>[:<port>]/core/auth/oauth2/callback/`。
-2. **JumpServer 配置**：登录到 JumpServer 并进入【认证设置】，如下图所示：<br><br>
-![image](https://github.com/user-attachments/assets/4bf746a3-06d4-46df-abbd-7a801fa3bce5)<br><br>
-![image](https://github.com/user-attachments/assets/3eb2a5d0-1aa2-4152-9a93-161dd9d61d10)<br><br>
-   * 启用 OAuth2 认证：启用。
-   * 服务提供商：便于用户区分，在 JumpServer 登录页可以看到此名称。
-   * 图标：在登录的时候会展示。
-   * 客户端 ID：在 IDSphere 统一认证平台 Jumpserver 站点详情中获取。
-   * 客户端密钥：在 IDSphere 统一认证平台 Jumpserver 站点详情中获取。
-   * Token 获取方法：选择 `POST`。
-   * 范围：指定为：`openid`。
-   * 授权端点地址：`<IDSphere 统一认证平台访问地址>/login`。
-   * token 端点地址：`<IDSphere 统一认证平台访问地址>/v1/sso/oauth/token`。
-   * 用户信息端点地址：`<IDSphere 统一认证平台访问地址>/v1/sso/oauth/userinfo`。
-   * 注销会话端点地址：`<IDSphere 统一认证平台访问地址>/logout`，不支持单点注销，这是一个伪地址。
-   * 同步注销：不启用。
-   * 总是更新用户信息：启用。
-   * 用户属于映射：平台返回的字段有：`name`、`email`、`username`、`phone_number` 可根据实际需要填写。
-## JumpserverCAS
-单点登录协议：CAS3.0
-1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 JumpServer 站点信息注册到 IDSphere 统一认证平台，配置如下所示：
-![image](https://github.com/user-attachments/assets/907f7d77-e992-4109-acce-21cc2e3df5ec)<br><br>
-    * 站点名称：指定一个名称，便于用户区分。
-    * 登录地址：JumpServer 的登录地址。
-    * SSO 认证：启用。
-    * 认证类型：选择 `CAS3.0`。
-    * 站点描述：描述信息。
-    * 回调地址：JumpServer 的回调地址，默认为：`http[s]://<address>[:<port>]/core/auth/cas/login/?next=%2Fui%2F`。
-2. **JumpServer 配置**：登录到 JumpServer 并进入【认证设置】，如下图所示：<br><br>
-![image](https://github.com/user-attachments/assets/1ae2c1e7-d5b6-4f2d-8176-67051f9aad9c)<br><br>
-   * CAS：选中，代表启用 CAS 认证。
-   * 服务端地址：`<IDSphere 统一认证平台访问地址>`。
-   * 回调地址：Jumpserver 登录地址。
-   * 版本：固定值 `3`。
-   * 创建用户（如果不存在）：选中，如果登录的用户在 Jumpserver 中不存在则创建。
-   * 同步注销：取消选中，该功能不支持。
-   * 映射属性：参考如下配置：
-   ```json
-   {
-     "id": "uuid",
-     "phone_number": "phone",
-     "cas:user": "username",
-     "cas:attributes[email]": "email",
-     "cas:attributes[name]": "name"
-   }
-   ```
-## Jira
-单点登录协议：OAuth2。
-1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 Jira 站点信息注册到 IDSphere 统一认证平台，配置如下所示：
-![image](https://github.com/user-attachments/assets/5a45d15b-f0f6-4f69-b5dd-dfa3b9475002)
-   * 站点名称：指定一个名称，便于用户区分。
-   * 登录地址：Jira 的登录地址。
-   * SSO 认证：启用。
-   * 认证类型：选择 `OAuth2`。
-   * 站点描述：描述信息。
-   * 回调地址：Jira 的回调地址，默认为：`http[s]://<address>[:<port>]/plugins/servlet/oauth/callback`。
-2. **应用安装**：登录到 Jira 并点击右上角齿轮进入【管理应用】，在应用商店搜索：OIDC SSO，找到如下图所示的插件并安装。<br><br>
-![image](https://github.com/user-attachments/assets/6ebd8001-916c-4767-8771-f48ff2e9b3b2)<br><br>
-应用安装完成后根据提示申请1个30天免费适用的 License，并激活。Licence 过期后，无法使用单点登录，可以注册一个 Atlassian 账号，每月都可以申请一个30天的免费 License。
-3. **应用配置**：登录到 Jira 并点击右上角齿轮进入【管理应用】，点击左侧的【miniOrange OAuth/OIDC SSO】进入 OIDC 配置，如下图所示：<br><br>
-![image](https://github.com/user-attachments/assets/31579e52-5612-47a3-a84b-94820f170448)
-点击【Add New App】按钮创建一个身份提供商，如下图所示：<br><br>
-![image](https://github.com/user-attachments/assets/a1599eb2-0f84-4abc-8432-66d7b123a2b1)<br><br>
-选择【Custom OAuth】创建一个自定义 OAuth 应用，如下图所示：<br><br>
-![image](https://github.com/user-attachments/assets/e034f32d-fd62-4977-a159-d64b20fba6de)<br><br>
-将 OAuth 的配置信息填到下面的表单中，如下图所示：<br><br>
-![image](https://github.com/user-attachments/assets/276b7573-1ffd-41dc-aa9f-406c41612c7e)<br><br>
-   * Custom App Name：可以自定义，用于显示在 Jira 的登录页。
-   * Client Id：在 IDSphere 统一认证平台的站点详情中获取。
-   * Client Secret：在 IDSphere 统一认证平台的站点详情中获取。
-   * Scope：`openid`。
-   * Authorization Endpoint：`<IDSphere 统一认证平台访问地址>/login`。
-   * Access Token Endpoint：`<IDSphere 统一认证平台访问地址>/api/v1/sso/oauth/token`。
-   * User Info Endpoint：`<IDSphere 统一认证平台访问地址>/api/v1/sso/oauth/userinfo`。<br><br>
-   配置完成后点击【Save】保存。 <br><br>
-   **注意**：在此页面显示了 Jira 正确的 `Callback URL`，可以将此地址复制到 IDSphere 统一认证平台的 Jira 站点配置中作为回调地址。
-4. **用户配置**：点击左侧的【User Profile】，需要进行用户属性配置，如下图所示：<br><br>
-![image](https://github.com/user-attachments/assets/b59d16c8-64a8-46bd-91ad-e77e50fa0f16)<br><br>
-   * Username Attribute：`username`。
-   * Email Attribute：`email`。
-   * Full Name Attribute：`name`。<br><br>
-   **注意**：建议将 `User Profile Mapping` 选项开启，以便自动更新用户信息到已存在的用户。
-6. **高级设置**：接上步，点击左侧的【Advanced Settings】找到 `Send Parameters in Token Endpoint`，将值更改为 `Http Body`，如下图所示：<br><br>
-![image](https://github.com/user-attachments/assets/6286bcae-177d-4e54-aa12-ed0f2e5045c9)
-## Confluence
-单点登录协议：OAuth2。<br><br>
-Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 即可。
-## KubePi
-单点登录协议：OIDC
-1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 Kubepi 站点信息注册到 IDSphere 统一认证平台，配置如下所示：
-![image](https://github.com/user-attachments/assets/50bdc024-1c59-493e-b36f-dcd190bb354c)
-    * 站点名称：指定一个名称，便于用户区分。
-    * 登录地址：Kubepi 控制台的登录地址。
-    * SSO 认证：启用。
-    * 认证类型：选择 `OAuth2`。
-    * 站点描述：描述信息。
-    * 回调地址：Kubepi 的回调地址，默认为：`http[s]://<address>[:<port>]/kubepi/api/v1/sso/callback`。
-2. **Kubepi OIDC 配置**：登录进 Kubepi 控制台，点击左侧【用户管理】-【SSO】如下图所示：<br><br>
-![image](https://github.com/user-attachments/assets/2d09cd26-bf99-4c79-a6b3-fef438476e60)<br><br>
-    * 协议：选择 `OpenID Connect`。
-    * 接口地址：指定 OIDC 提供商（平台）的配置地址，默认为 IDSphere 统一认证平台访问地址，Kubepi 会默认在此路径后面加上`/.well-known/openid-configuration`
-    * 客户端 ID：在 IDSphere 统一认证平台 KubePi 站点详情中获取。
-    * 客户端密钥：在 IDSphere 统一认证平台 KUbePI 站点详情中获取。<br><br>
-    填写完成后点击【Save】并重启 Kubepi。<br><br>
-    **注意**：请确保 IDSphere 统一认证平台的访问站点 URL 配置正确。
-## Minio
-单点登录协议：OIDC
-1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 Minio 站点信息注册到 IDSphere 统一认证平台，配置如下所示：
-![image](https://github.com/user-attachments/assets/2809de69-6f93-41f3-843d-0040e5fd9e56)
-    * 站点名称：指定一个名称，便于用户区分。
-    * 登录地址：Minio 控制台的登录地址。
-    * SSO 认证：启用。
-    * 认证类型：选择 `OAuth2`。
-    * 站点描述：描述信息。
-    * 回调地址：Minio 的回调地址，默认为：`http[s]://<address>[:<port>]/oauth_callback`。
-2. **Minio OIDC配置**：登录进 Minio 控制台，点击左侧【Identity】-【OpenID】-【Create Configuration】创建一个 OIDC 的提供商，如下图所示：<br><br>
-![image](https://github.com/user-attachments/assets/581224a7-527c-40db-be7e-3fa77ee3661b)<br><br>
-    * Name：指定一个 OIDC 提供商的名称，建议是英文，经测试中文显示会有问题。
-    * Config URL：指定 OIDC 提供商（ IDSphere 统一认证平台）的配置地址，默认为`<IDSphere 统一认证平台访问地址>/.well-known/openid-configuration`。
-    * Client ID：在 IDSphere 统一认证平台 Minio 站点详情中获取。
-    * Client Secret：在 IDSphere 统一认证平台 Minio 站点详情中获取。<br><br>
-    填写完成后点击【Save】并重启 Minio 即可生效。<br><br>
-   **注意**：默认使用 OIDC 单点登录到 Minio 的用户策略是 `readwrite`，另外还需要确保 IDSphere 统一认证平台的访问站点 URL 配置正确。
-## Gitlab
-单点登录协议：OIDC
-1. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将 GitLab 站点信息注册到 IDSphere 统一认证平台，配置如下所示：
-![image](https://github.com/user-attachments/assets/71678e86-d2f2-45bf-8a9d-7e0974b16a44)
-    * 站点名称：指定一个名称，便于用户区分。
-    * 登录地址：GitLab 的登录地址。
-    * SSO 认证：启用。
-    * 认证类型：选择 `OAuth2`。
-    * 站点描述：描述信息。
-    * 回调地址：GitLab 的回调地址，默认为：`http[s]://<address>[:<port>]/users/auth/openid_connect/callback`。
-2. **GitLab配置**：编辑 GitLab 的配置文件，通常是 `gitlab.rb` 文件中添加如下配置：
-   ```shell
-   gitlab_rails['omniauth_enabled'] = true
-   gitlab_rails['omniauth_allow_single_sign_on'] = ['openid_connect']
-   gitlab_rails['omniauth_sync_email_from_provider'] = 'openid_connect'
-   gitlab_rails['omniauth_sync_profile_from_provider'] = ['openid_connect']
-   gitlab_rails['omniauth_sync_profile_attributes'] = ['email']
-   gitlab_rails['omniauth_auto_sign_in_with_provider'] = 'openid_connect'
-   gitlab_rails['omniauth_block_auto_created_users'] = true
-   gitlab_rails['omniauth_auto_link_user'] = ['openid_connect']
-   gitlab_rails['omniauth_providers'] = [
-     {
-       name: "openid_connect",
-       label: "IDSphere 统一认证中心",
-       args: {
-         name: "openid_connect",
-         scope: ["openid"],
-         response_type: "code",
-         issuer: "<IDSphere 统一认证平台访问地址>",
-         discovery: true,
-         client_auth_method: "query",
-         uid_field: "sub",
-         send_scope_to_token_endpoint: "false",
-         client_options: {
-           identifier: "<Client Id>",
-           secret: "<Client Secret>",
-           redirect_uri: "<你的GitLab访问地址>/users/auth/openid_connect/callback"
-         }
-       }
-     }
-   ]
-   ```
-    * omniauth_enabled：`true`，表示启用外部身份验证。
-    * omniauth_allow_single_sign_on：固定值 `openid_connect`，表示通过 OpenID Connect 提供单点登录（SSO）。
-    * omniauth_sync_email_from_provider：固定值 `openid_connect`，表示通过 OpenID Connect 同步用户邮箱。
-    * omniauth_sync_profile_from_provider：固定值 `openid_connect`，表示通过 OpenID Connect 同步个人信息。
-    * omniauth_sync_profile_attributes：更改为 `email`，指定每次授权都要从指定的外部身份提供商同步的用户属性。
-    * omniauth_auto_sign_in_with_provider：固定值 `openid_connect`，启用自动登录，并指定使用 OpenID Connect。
-    * omniauth_block_auto_created_users：`true`，启用自动创建用户，新用户将会锁定，需要管理员解锁后才可以使用。
-    * omniauth_auto_link_user：`true`，表示自动关联一个 GitLab 中存在的用户。
-    * omniauth_providers：关于 OpenID Connect 的详细配置。<br><br>
-   关于 `omniauth_providers` 配置说明如下：
-    * name：固定值 `openid_connect`。
-    * label：显示在 GitLab 登录页面上的按钮名称。
-    * args.name： 固定值 `openid_connect`。
-    * args.scope：指定请求的权限范围，默认为 `openid`。
-    * args.response_type：固定值 `code`。
-    * args.issuer：指定 OIDC 服务器的地址，为后端服务配置文件中指定的 `externalUrl` 值。
-    * args.discovery：自动发现 OIDC 服务器的元数据，默认为 `true`。
-    * args.client_auth_method：固定值 `query`。
-    * args.uid_field：固定值 `sub`。
-    * args.send_scope_to_token_endpoint：固定值 `false`。
-    * args.client_options.identifier：指定客户端的 ID，在 IDSphere 统一认证平台 Gitlab 站点详情中获取。
-    * args.client_options.secret：指定客户端的密钥，在 IDSphere 统一认证平台 Gitlab 站点详情中获取。
-    * args.client_options.redirect_uri：指定回调地址，默认为 `http[s]://<address>[:<port>]/users/auth/openid_connect/callback`。<br><br>
-
-    **注意**：如果你 GitLab 中的用户来源于 LDAP，那么在配置的时候，需要将 `omniauth_auto_link_ldap_user` 设置为 `true`，这样当使用 OIDC 登录时，GitLab 会自动关联 LDAP 中的用户。
-## 华为云
-单点登录协议：SAML2
-1. **创建身份提供商**：登录华为云，进入【统一身份认证】-【身份提供商】-【创建身份提供商】如下所示：<br><br>
-![image](https://github.com/user-attachments/assets/f46e85e7-3025-43bc-a758-7a9ab701b50a)<br><br>
-   * 名称：指定一个名称，便于区分。
-   * 协议：选择 `SAML`。
-   * 类型：建议使用 `IAM用户SSO`，需要创建一个 IAM 实体用户。
-   * 状态：启用。
-2. **身份提供商配置**：创建完身份提供商后点击【修改】进行配置，如下所示：<br><br>
-![image](https://github.com/user-attachments/assets/a5e6e402-dcff-4fb2-af10-d7a121c44ff6)<br><br>
-   IDP 的元数据文件可以访问 IDSphere 统一认证平台获取，地址为：
-   ```shell
-   <IDSphere 统一认证平台访问地址>/api/v1/sso/saml/metadata
-   ```
-   需要将IDP 的元数据文件保存至 `xml` 格式的文件中上传即可，另外还需要保存登录地址，后续在平台注册站点时使用。<br><br>
-   **注意**：请确保 IDSphere 统一认证平台的访问站点 URL 配置正确。
-3. **创建IAM用户**：进入【统一身份认证】-【用户】-【创建用户】，如下图所示：<br><br>
-![image](https://github.com/user-attachments/assets/dee1fcde-81bb-431b-b248-11d13107107b)
-   * 用户名：登录用户名，与平台中用户的名保持一至。
-   * 外部身份 ID：与用户名保持一致。  
-
-   **注意**：由于身份提供商的类型是 IAM 用户 SSO，所以需要创建一个 IAM 实体用户，否则无法登录。
-
-4. **站点注册**：登录到平台，点击【资产管理】-【站点管理】-【新增】将华为云站点信息注册到平台，配置如下所示：
-![image](https://github.com/user-attachments/assets/753ac9b6-0479-401a-9fb4-c991d8fdb77e)
-   * 站点名称：指定一个名称，便于用户区分。
-   * 登录地址：华为云的登录地址，与华为云身份提供商配置界面保持一致。
-   * SSO 认证：启用。
-   * 认证类型：选择 `SAML2`。
-   * 站点描述：描述信息。
-   * SP Metadata URL：填写 [华为云元数据访问地址](https://auth.huaweicloud.com/authui/saml/metadata.xml "华为云元数据访问地址") 相关信息，点击【获取】按钮自动从华为云元数据中加载 `SP EntityID` 和 `SP 证书` 相关信息。
-5. **站点修改**：登录到 IDSphere 统一认证平台数据库，在 `site` 表中找到刚注册的华为云站点信息，需要修改 `domain_id`、`redirect_url` 和 `idp_name` 这三个字段。
-   * domain_id：与华为云身份提供商配置界面的登录连接中的 `domain_id` 保持一致。
-   * redirect_url：用户登录成功后的跳转地址，如：`https://console.huaweicloud.com/console/?region=cn-east-3` 。
-   * idp_name：与华为云创建的身份提供商名称保持一致。
-## 阿里云
-单点登录协议：SAML2
-1. **获取阿里云元数据**：登录阿里云，进入【RAM访问控制】台，进入【用户SSO】管理。<br><br>
-![image](https://github.com/user-attachments/assets/0fba1f6f-1192-48ee-9ca4-22e4a3656191)<br><br>
-保存 SAML 服务提供商元数据 URL 地址，后续在 IDSphere 统一认证平台注册站点时需要使用。
-2. **创建身份提供商**：点击SSO登录设置右边的【编辑】按钮，如下图所示：<br><br>
-![image](https://github.com/user-attachments/assets/901924d4-fb0e-42fe-a09b-7203a491c4c0)<br><br>
-   * SSO 功能状态：开启。
-   * 元数据文档：这里需要上传 IDP 元数据文件，可访问`<IDSphere 统一认证平台访问地址>/api/v1/sso/saml/metadata`获取，将网页中的内容以 `xml` 格式保存到本地并上传即可。
-   * 辅助域名：建议关闭。
-3. **获取登录地址**：点击【概览】，如下图所示：<br><br>
-![image](https://github.com/user-attachments/assets/060f6495-0ed1-42ad-85ce-932af43612eb)<br><br>
-请保存登录地址，后续在 IDSphere 统一认证平台注册站点时需要使用。
-4. **获取账号域名**：点击【设置】-【账号域名】获取，如下所示：<br><br>
-![image](https://github.com/user-attachments/assets/ca93d18b-8f91-41bd-93a7-59284cda72bd)<br><br>
-请保存域名，后续在 IDSphere 统一认证平台注册站点时需要使用。
-5. **站点注册**：登录到 IDSphere 统一认证平台，点击【资产管理】-【站点管理】-【新增】将阿里云站点信息注册到 IDSphere 统一认证平台，如下所示：
-![image](https://github.com/user-attachments/assets/b7bf0603-6a7b-486c-b6b6-6e40a86442fb)
-   * 站点名称：指定一个名称，便于用户区分。
-   * 登录地址：填写从`第3步`中获取的登录地址。
-   * SSO 认证：启用。
-   * 认证类型：选择 `SAML2`。
-   * 站点描述：描述信息。
-   * SP Metadata URL：填写从`第1步`中获取的地址，点击【获取】可以自动从阿里云元数据中加载 `SP EntityID` 和 `SP 证书` 相关信息。
-6. **创建RAM用户**：需要确保阿里云 RAM 用户名部分和 IDSphere 统一认证平台中用户的 `username` 保持一致，所有 IDSphere 统一认证平台中需要登录到阿里云的账号都需要创建一个与之对应的阿里云 RAM 实体用户。
-7. **站点修改**：登录到 IDSphere 统一认证平台的 `MySQL` 数据库中，在 `site` 表中找到刚注册的站点信息，将字段 `domain_id` 的值修改为从`第4步`中获取的域名。
-8. **登录测试**：在浏览器打开从`第3步`中获取的登录地址，然后点击【使用企业账号登录】即可，如下图所示：<br><br>
-![image](https://github.com/user-attachments/assets/1f20b913-e40d-405e-9695-81206be299ba)
-## 腾讯云
-单点登录协议：SAML2
-1. **创建身份提供商**：登录腾讯云，进入【访问管理】-【身份提供商】-【用户SSO】，SSO 登录默认是未开启，点击右边的【编辑】开启 SSO，如下图所示：<br><br>
-![image](https://github.com/user-attachments/assets/de8a830e-ef5d-42ee-9c0d-9e703df3fb59)<br><br>
-   * 用户 SSO：启用。
-   * SSO 协议：`SAML`。
-   * SAML 服务提供商元数据 URL：将此 URL 复制并保存，在 IDSphere 统一认证平台注册站点时需要使用。
-   * 身份提供商元数据文档：IDP 的元数据文件可以访问 IDSphere 统一认证平台 `<IDSphere 统一认证平台访问地址>/api/v1/sso/saml/metadata` 获取，将网页中的内容以 `xml` 格式保存到本地并上传即可。
-2. **创建 CAM子用户**：接上步，进入【用户列表】-【新建用户】，确保用户名与平台中用户的 `username` 保持一至。当启用 SSO 后，所有子用户都无法通过账号密码方式登录腾讯云控制台，都将统一跳转至 IDP 认证。
-3. **站点注册**：登录到平台，点击【资产管理】-【站点管理】-【新增】将腾讯云站点信息注册到 IDSphere 统一认证平台，配置如下所示：
-![image](https://github.com/user-attachments/assets/d8666a59-2cde-40d1-8a08-c196bff13385)
-   * 站点名称：指定一个名称，便于用户区分。
-   * 登录地址：腾讯的登录地址，默认为：`https://cloud.tencent.com/login/subAccount/<您的账号ID>?type=subAccount`。
-   * SSO 认证：启用。
-   * 认证类型：选择 `SAML2`。
-   * 站点描述：描述信息。
-   * SP Metadata URL：填写`第1步`中 SAML 服务提供商元数据 URL，点击【获取】可以自动从腾讯云元数据中加载 `SP EntityID` 和 `SP 证书` 相关信息。
-## 天翼云
-单点登录协议：SAML2
-1. **创建身份提供商**：登录天翼云，进入【统一身份认证】-【身份提供商管理】-【创建身份提供商】如下所示：<br><br>
-![image](https://github.com/user-attachments/assets/e9f69e7b-46ef-40b9-a69a-8a49494d4fde)<br><br>
-   * 协议：选择`SAML`。
-   * 类型：建议使用 `IAM用户SSO`，需要创建 IAM 实体用户。
-   * 名称：指定一个名称，便于用户区分。
-   * 描述：描述信息。
-   * 元数据文档：IDP 的元数据文件可以访问 IDSphere 统一认证平台获取，地址为：`<IDSphere 统一认证平台访问地址>/api/v1/sso/saml/metadata`，将网页中的内容以 `xml` 格式保存到本地并上传即可。
-2. **获取身份提供商 ID**：创建完身份提供商后点击【查看】，如下所示：<br><br>
-![image](https://github.com/user-attachments/assets/24c3a1da-5fe5-487b-9b39-7da30212b957)<br><br>
-   上图中的 `ID` 就是身份提供商 ID，需要将该 ID 和登录链接保存下来，后续在注册站点时需要使用。
-3. **获取账号 ID**：点击【概览】，如下图所示：<br><br>
-![image](https://github.com/user-attachments/assets/4caf8198-2ae6-4e01-9183-234a67816539)<br><br>
-   箭头所指的 ID 就是账号 ID，需要将该 ID 保存下来，后续在注册站点时需要使用。
-4. **创建 IAM 账号**：点击【用户】-【创建用户】，如下所示：<br><br>
-![image](https://github.com/user-attachments/assets/1e2d410f-c0d7-462f-9c9a-07d2d27a12ea)<br><br>
-   按要求填写用户信息，完成创建即可，需要注意的是用户名称和 IDSphere 统一认证平台中的用户姓名需要对应。
-5. **站点注册**：登录到平台，点击【资产管理】-【站点管理】-【新增】将天翼云站点信息注册到平台，配置如下所示：
-![image](https://github.com/user-attachments/assets/912c1e11-dedf-42e3-b346-27d68b8dc3b3)
-   * 站点名称：指定一个名称，便于用户区分。
-   * 登录地址：天翼云的登录地址，该地址从`第2步`获取。
-   * SSO 认证：启用。
-   * 认证类型：选择 `SAML2`。
-   * 站点描述：描述信息。
-   * SP Metadata URL：填写 [天翼云元数据访问地址](https://iam.ctyun.cn/files/ctyun-federation-sp-%E7%94%9F%E4%BA%A7%E7%8E%AF%E5%A2%83.xml "天翼云元数据访问地址")相关信息，由于无法自动从天翼云元数据中加载`SP EntityID`和`SP 证书`相关信息，所以需要手动填写。
-6. **站点修改**：登录到 IDSphere 统一认证平台数据库，在 `site` 表中找到刚注册的站点信息，需要修改 `domain_id` 和 `idp_name` 这两个字段。
-   * domain_id：对应`第3步`获取的账号 ID。
-   * idp_name：对应`第2步`获取的身份提供商 ID。<br><br>
-7. **用户绑定**：在 IDSphere 统一认证平台中找到对应的用户信息，点击【编辑】，如下图所示：<br><br>
-![image](https://github.com/user-attachments/assets/365bbf5e-1ca3-4e18-bce5-1baaa3116b33)
-   需要将天翼云对应 IAM 账号 ID和 IDSphere 统一认证平台的账号进行一个绑定，使用的就是`第4步`创建的 IAM 账号 ID，该 ID 在创建完用户后可以在账号列表中获取。
-## Harbor
-单点登录协议：OIDC
-1. **站点注册**：登录到平台，点击【资产管理】-【站点管理】-【新增】将 Harbor 站点信息注册到平台，配置如下所示：
-![image](https://github.com/user-attachments/assets/a5d99a5b-32fc-4994-b139-758612ae2ae7)
-   * 站点名称：指定一个名称，便于用户区分。
-   * 登录地址：Harbor 的登录地址。
-   * SSO 认证：启用。
-   * 认证类型：选择 `OAuth2`。
-   * 回调地址：默认为：`http[s]://<address>[:<port>]/c/oidc/callback`。
-   * 站点描述：描述信息。
-2. **Harbor 配置**：登录到 Harbor 进入【系统管理】-【配置管理】-【认证模式】，如下图所示：<br><br>
-![image](https://github.com/user-attachments/assets/986d806a-b27f-4703-9db2-a95978432496)
-   * 认证模式：选择 `OIDC`。
-   * OIDC 供应商：输入自定义名称，在 Harbor 登录页会显示该名称。
-   * OIDC Endpoint：IDSphere 统一认证平台访问地址，Harbor 会在地址后面自动添加 `/.well-known/openid-configuration` 路径。
-   * OIDC 客户端标识：客户端的 ID，在 IDSphere 统一认证平台 Harbor 站点详情中获取。
-   * OIDC 客户端密码：客户端的密钥，在 IDSphere 统一认证平台 Harbor 站点详情中获取。
-   * OIDC Scope：固定值，为：`openid`。
-   * 验证证书：取消选择。
-   * 用户名声明：指定为 `username`。<br><br>
-## Rancher
-单点登录协议：OIDC
-1. **站点注册**：登录到平台，点击【资产管理】-【站点管理】-【新增】将 Rancher 站点信息注册到平台，配置如下所示：
-![1743486101033](https://github.com/user-attachments/assets/616a42a2-7286-4327-a317-c35cff95cd3c)
-   * 站点名称：指定一个名称，便于用户区分。
-   * 登录地址：Rancher 的登录地址。
-   * SSO 认证：启用。
-   * 认证类型：选择 `OAuth2`。
-   * 回调地址：默认为：`http[s]://<address>[:<port>]/verify-auth`。
-   * 站点描述：描述信息。
-2. **Rancher 配置**：登录到 Rancher,点击左侧【Users & Authentication】-【Auth Provider】-【Generic OIDC】，如下图所示：<br><br>
-![image](https://github.com/user-attachments/assets/77d62142-b570-4d52-a938-8b44c6cffa04)
-   * Client ID：客户端的 ID，在 IDSphere 统一认证平台 Harbor 站点详情中获取。
-   * Client Secret：客户端的密钥，在 IDSphere 统一认证平台 Harbor 站点详情中获取。
-   * Scopes ：只需要保留 `openid`。
-   * Endpoints：选择 `Specify`。
-   * Rancher URL：保持默认，默认为：`http[s]://<address>[:<port>]/verify-auth`。
-   * Issuer：为 IDSphere 统一认证平台访问地址，格式为：`http[s]://<address>[:<port>]`。
-   * Auth Endpoint：为 IDSphere 统一认证平台访问地址，后面再加上 `/login`。<br><br>
-    完成后点击下方的【Enable】保存即可。
+密码复杂度策略仅在更改用户登录密码时有效。
+### 短信配置
+功能菜单：【系统设置】-【系统配置】-【短信配置】，如下图所示：
+![image](https://github.com/user-attachments/assets/0ca83e39-b912-423f-9a51-5c3369f73977)
+**注意**：华为云的接入地址为：https://smsapi.cn-north-4.myhuaweicloud.com:443/sms/batchSendSms/v1
+### 邮件配置
+功能菜单：【系统设置】-【系统配置】-【发件服务器】，如下图所示：
+![image](https://github.com/user-attachments/assets/5f5f3b32-3373-4970-a2bc-39fc0e1f2824)
+* SMTP 服务器地址：SMTP 服务器地址。
+* SMTP 端口：SMTP 端口。
+* 发件邮箱账号：指定的发件邮箱账号。
+* 发件邮箱密码：发件邮箱账号密码。
+### 钉钉应用
+功能菜单：【系统设置】-【系统配置】-【钉钉应用】。
+参考 [钉钉扫码认证](https://github.com/yuyan075500/idsphere/wiki/5%E3%80%81%E7%94%A8%E6%88%B7%E8%AE%A4%E8%AF%81#%E9%92%89%E9%92%89 "钉钉应用配置")。
+### 企业微信应用
+功能菜单：【系统设置】-【系统配置】-【企业微信应用】。
+参考 [企业微信扫码认证](https://github.com/yuyan075500/idsphere/wiki/5%E3%80%81%E7%94%A8%E6%88%B7%E8%AE%A4%E8%AF%81#%E4%BC%81%E4%B8%9A%E5%BE%AE%E4%BF%A1 "企业微信扫码认证")。
+### 飞书应用
+功能菜单：【系统设置】-【系统配置】-【飞书应用】。
+参考 [飞书扫码认证](https://github.com/yuyan075500/idsphere/wiki/5%E3%80%81%E7%94%A8%E6%88%B7%E8%AE%A4%E8%AF%81#%E9%A3%9E%E4%B9%A6 "飞书扫码认证")。
