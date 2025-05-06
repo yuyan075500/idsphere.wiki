@@ -518,8 +518,8 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
 ![image](https://github.com/user-attachments/assets/77d62142-b570-4d52-a938-8b44c6cffa04)
    * Client ID：客户端的 ID，在 IDSphere 统一认证平台 Harbor 站点详情中获取。
    * Client Secret：客户端的密钥，在 IDSphere 统一认证平台 Harbor 站点详情中获取。
-   * Scopes ：只需要保留 `openid`。
-   * Endpoints：选择 `Specify`。
+   * Scopes ：`openid`。
+   * Endpoints：`Specify`。
    * Rancher URL：保持默认，默认为：`http[s]://<address>[:<port>]/verify-auth`。
    * Issuer：为 IDSphere 统一认证平台访问地址，格式为：`http[s]://<address>[:<port>]`。
    * Auth Endpoint：为 IDSphere 统一认证平台访问地址，后面再加上 `/login`。<br><br>
@@ -542,8 +542,8 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
    * Client ID：客户端的 ID，在 IDSphere 统一认证平台 Harbor 站点详情中获取。
    * Client Secret：客户端的密钥，在 IDSphere 统一认证平台 Harbor 站点详情中获取。
    * Dashboard 地址：EMQX Dashboard 的访问地址。
-   * Scopes：为 `openid`。
-   * 名称变量：为 `${username}`。
-   * 首选认证方法：为 `client_secret_post`。
-   * 备用方法：为 `RS256`。
+   * Scopes：`openid`。
+   * 名称变量：`${username}`。
+   * 首选认证方法：`client_secret_post`。
+   * 备用方法：`RS256`。
    * JSON Web密钥：无。<br><br>
