@@ -77,8 +77,8 @@
 | Rancher        | OIDC     | [参考文档](#Rancher)       |
 | 禅道             |          | 待测试                    |
 | AWS            |          | 待测试                    |
-| Harbor         | OIDC     | [参考文件](#Harbor)        |
-| EMQX 企业版       | OIDC     | [参考文件](#EMQX)          |
+| Harbor         | OIDC     | [参考文档](#Harbor)        |
+| EMQX 企业版       | OIDC     | [参考文档](#EMQX)          |
 
 如果你有其它第三方系统需要对接可以提交 [Issue](https://github.com/yuyan075500/idsphere/issues 'Issue')。
 ## Grafana
@@ -527,7 +527,7 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
 ## EMQX
 单点登录协议：OIDC
 1. **站点注册**：登录到平台，点击【资产管理】-【站点管理】-【新增】将 EMQX 站点信息注册到平台，配置如下所示：
-![image](https://github.com/user-attachments/assets/a5d99a5b-32fc-4994-b139-758612ae2ae7)
+![1746523213068](https://github.com/user-attachments/assets/dd13f268-626b-44f3-92c5-1f580d2d187e)
    * 站点名称：指定一个名称，便于用户区分。
    * 登录地址：EMQX 的登录地址。
    * SSO 认证：启用。
@@ -535,7 +535,7 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
    * 回调地址：在 `步骤2` 中 OIDC 配置界面获取。
    * 站点描述：描述信息。
 2. **EMQX 配置**：登录到 EMQX 进入【系统设置】-【单点登录】，如下图所示：<br><br>
-![image](https://github.com/user-attachments/assets/986d806a-b27f-4703-9db2-a95978432496)
+![1746523385523](https://github.com/user-attachments/assets/e9614ac0-0448-4e7b-bc5e-dd0912c6dcfd)
    * 启用 OIDC SSO：开启。
    * 提供商：选择 `通用`。
    * 签发者 URL：IDSphere 统一认证平台访问地址。
