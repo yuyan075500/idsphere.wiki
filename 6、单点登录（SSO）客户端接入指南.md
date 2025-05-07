@@ -79,7 +79,7 @@
 | 腾讯云            | SAML2    | [参考文档](#腾讯云)           |
 | 天翼云            | SAML2    | [参考文档](#天翼云)           |
 | Rancher        | OIDC     | [参考文档](#Rancher)       |
-| 禅道             |          | 待测试                    |
+| 禅道             | OIDC     | [参考文档](#禅道)            |
 | AWS            |          | 待测试                    |
 | Harbor         | OIDC     | [参考文档](#Harbor)        |
 | EMQX 企业版       | OIDC     | [参考文档](#EMQX)          |
@@ -517,7 +517,7 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
    * SSO 认证：启用。
    * 认证类型：选择 `OAuth2`。
    * 回调地址：默认为：`http[s]://<address>[:<port>]/verify-auth`。
-   * 站点描述：描述信息。
+   * 站点描述：描述信息。<br><br>
 2. **Rancher 配置**：登录到 Rancher,点击左侧【Users & Authentication】-【Auth Provider】-【Generic OIDC】，如下图所示：<br><br>
 ![image](https://github.com/user-attachments/assets/77d62142-b570-4d52-a938-8b44c6cffa04)
    * Client ID：客户端的 ID，在 IDSphere 统一认证平台 Harbor 站点详情中获取。
@@ -528,6 +528,35 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
    * Issuer：为 IDSphere 统一认证平台访问地址，格式为：`http[s]://<address>[:<port>]`。
    * Auth Endpoint：为 IDSphere 统一认证平台访问地址，后面再加上 `/login`。<br><br>
     完成后点击下方的【Enable】保存即可。
+## 禅道
+单点登录协议：OIDC
+1. **站点注册**：登录到平台，点击【资产管理】-【站点管理】-【新增】将禅道站点信息注册到平台，配置如下所示：
+![image](https://github.com/user-attachments/assets/a5d99a5b-32fc-4994-b139-758612ae2ae7)
+   * 站点名称：指定一个名称，便于用户区分。
+   * 登录地址：禅道的登录地址。
+   * SSO 认证：启用。
+   * 认证类型：选择 `OAuth2`。
+   * 回调地址：默认为：`http[s]://<address>[:<port>]/oidc-login.html`。
+   * 站点描述：描述信息。<br><br>
+2. **禅道插件安装**：登录到禅道进入【后台】-【插件管理】，点击【本地安装】将 OIDC 认证插件安装到禅道，插件下载地址如下：
+   ```
+   https://github.com/xinnj/zentao-oidc/releases
+   ```
+3. **禅道插件配置**：编辑 `extension/pkg/oidc/config/ext/oidc.php` 文件，修改以下配置：
+   ```php
+   $config->oidc->provider_url = "https://sso.idsphere.cn";
+   $config->oidc->clientId = "FxxxxxxxxxxU";
+   $config->oidc->clientSecret = "wxxxxxxxxxxxxxxxxI";
+   ```
+   * config->oidc->provider_url：IDSphere 统一认证平台访问地址。
+   * config->oidc->clientId：客户端的 ID，在 IDSphere 统一认证平台禅道站点详情中获取。
+   * config->oidc->clientSecret：客户端的密钥，在 IDSphere 统一认证平台禅道站点详情中获取。<br><br>
+4. **禅道插件配置**：编辑 `config/my.php` 文件，修改以下配置：
+   ```php
+   $config->requestType     = 'PATH_INFO';
+   ```
+   * $config->requestType：需要修改为 `PATH_INFO`。<br><br>
+5. 重启禅道服务，在登录页点击【单点登录】即可完成 SSO 认证接入。
 ## EMQX
 单点登录协议：OIDC
 1. **站点注册**：登录到平台，点击【资产管理】-【站点管理】-【新增】将 EMQX 站点信息注册到平台，配置如下所示：
