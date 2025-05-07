@@ -531,7 +531,7 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
 ## 禅道
 单点登录协议：OIDC
 1. **站点注册**：登录到平台，点击【资产管理】-【站点管理】-【新增】将禅道站点信息注册到平台，配置如下所示：
-![image](https://github.com/user-attachments/assets/a5d99a5b-32fc-4994-b139-758612ae2ae7)
+![1746596125208](https://github.com/user-attachments/assets/e09b2dde-6a88-466a-ad3d-337f1a4b1fc8)
    * 站点名称：指定一个名称，便于用户区分。
    * 登录地址：禅道的登录地址。
    * SSO 认证：启用。
