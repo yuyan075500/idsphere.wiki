@@ -22,9 +22,13 @@
     "id": <用户ID>,
     "name": "<用户姓名>",
     "username": "<用户名>",
+    "preferred_username": "<用户姓名>",
     "azp": "<ClientID>",
     "policy": "readwrite",
     "nonce": "<授权时传入的nonce参数>",
+    "realm_access": [
+        "roles": []
+    ],
     "iss": "<externalUrl>",
     "sub": "user-<用户ID>",
     "aud": [
