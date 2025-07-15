@@ -585,16 +585,16 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
 ## AWS
 单点登录协议：SAML2
 1. **配置 IAM Identity Center**：进入 IAM Identity Center 控制台，点击左侧【设置】，然后点击【操作】-【更改身份源】如下所示：<br><br>
-   <img width="1552" height="434" alt="image" src="https://github.com/user-attachments/assets/362ac0de-7e5c-44c9-b72b-fb621268dafa" />
+   ![image](https://github.com/user-attachments/assets/362ac0de-7e5c-44c9-b72b-fb621268dafa)
 2. **更改身份源**：选择身份源为外部身份提供商，然后点击【下一步】，下如图所示：<br><br>
-   <img width="1059" height="284" alt="image" src="https://github.com/user-attachments/assets/e0904e5d-7211-4632-ba2a-36c1b6cf8c20" />
+   ![image](https://github.com/user-attachments/assets/e0904e5d-7211-4632-ba2a-36c1b6cf8c20)
 3. **外部身份提供商配置**：如下图所示：<br><br>
-   <img width="1316" height="724" alt="image" src="https://github.com/user-attachments/assets/687ad652-bd10-4e71-8a7e-b84c82af6ac4" />
-   如图所示，请先保存**AWS access portal 登录 URL**和**AWS access portal 登录 URL**，另外还需要上传 idp SAML 元数据，IDP 的元数据文件可以访问 IDSphere 统一认证平台获取，地址为：`<IDSphere 统一认证平台访问地址>/api/v1/sso/saml/metadata`，将网页中的内容以 `xml` 格式保存到本地并上传，最后点击【下一步】。
-
+   ![image](https://github.com/user-attachments/assets/687ad652-bd10-4e71-8a7e-b84c82af6ac4)
+   需要在此处上传 idp SAML 元数据，IDP 的元数据文件可以访问 IDSphere 统一认证平台获取，地址为：`<IDSphere 统一认证平台访问地址>/api/v1/sso/saml/metadata`，将网页中的内容以 `xml` 格式保存到本地并上传，最后点击【下一步】。<br><br>
+   **注意**：需要保存**AWS access portal 登录 URL**和**AWS access portal 登录 URL**。
 4. **更改确认**：在
-   <img width="1335" height="767" alt="1752549775953" src="https://github.com/user-attachments/assets/5e98e7d3-7d5f-4216-be9e-910ad97e8ea4" />
-5. **站点注册**：登录到平台，点击【资产管理】-【站点管理】-【新增】将华为云站点信息注册到平台，配置如下所示：
+   输入 `ACCPET` 后点击【更改身份源】即可。
+5. **站点注册**：登录到平台，点击【资产管理】-【站点管理】-【新增】将AWS云站点信息注册到平台，配置如下所示：
 ![image](https://github.com/user-attachments/assets/753ac9b6-0479-401a-9fb4-c991d8fdb77e)
    * 站点名称：指定一个名称，便于用户区分。
    * 登录地址：华为云的登录地址，与华为云身份提供商配置界面保持一致。
