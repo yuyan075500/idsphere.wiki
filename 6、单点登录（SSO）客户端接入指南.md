@@ -584,8 +584,8 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
    * JSON Web密钥：无。<br><br>
 ## AWS
 单点登录协议：SAML2
-1. **配置 IAM Identity Center**：进入 IAM Identity Center 控制台，点击【设置】-【操作】-【更改身份源】如下所示：<br><br>
-   <img width="1853" height="884" alt="1752548968870" src="https://github.com/user-attachments/assets/959e784f-1a89-42c5-b5d5-6ef2a8862c84" />
+1. **配置 IAM Identity Center**：进入 IAM Identity Center 控制台，点击左侧【设置】，然后点击【操作】-【更改身份源】如下所示：<br><br>
+   <img width="1552" height="434" alt="image" src="https://github.com/user-attachments/assets/362ac0de-7e5c-44c9-b72b-fb621268dafa" />
 2. **更改身份源**：选择身份源为外部身份提供商，然后点击【下一步】，下如图所示：<br><br>
    <img width="1059" height="284" alt="image" src="https://github.com/user-attachments/assets/e0904e5d-7211-4632-ba2a-36c1b6cf8c20" />
 3. **外部身份提供商配置**：如下图所示：<br><br>
