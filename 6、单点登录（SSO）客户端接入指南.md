@@ -41,12 +41,12 @@
 ```
 **注意**：使用 OIDC 协议需要确保【系统设置】-【系统配置】-【站点基本配置】中的访问站点 URL 配置正确。
 # 使用 SAML 2 协议
-`SAML2` 客户端（SP）接入时所需要信息可以通过 IDSphere 统一认证平台的 `IDP` 元数据接口地址获取，接口地址为：`/api/v1/sso/saml/metadata`，用户授权成功后返回的用户信息如下：
+`SAML2` 客户端（SP）接入时所需要信息可以通过 IDSphere 统一认证平台的 `IDP` 元数据接口地址获取，接口地址为：`/api/v1/sso/saml/metadata`，用户授权成功后返回的用户属性信息如下：
 
 | 属性值                              | 属性描述                                   |
 |----------------------------------|----------------------------------------|
 | name                             | 姓名                                     |
-| username                         | 用户名                                    |
+| username                         | 用户名，如果是 AWS 这里返回的是邮箱地址                 |
 | email                            | 邮箱地址                                   |
 | phone_number                     | 电话号码                                   |
 | IAM_SAML_Attributes_xUserId      | 华为云专属，IAM 用户名                          |
@@ -58,7 +58,9 @@
 | userId                           | 天翼云专属，IAM 用户 ID                        |
 | idpId                            | 天翼云专属，IDP（身份提供商）ID                     |
 
-**注意**：使用 OIDC 协议需要确保【系统设置】-【系统配置】-【站点基本配置】中的访问站点 URL 配置正确。
+另外在 SAMLResponse 中返回的 NameID 是用户名，格式默认为 `urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified`。如果 是 AWS 则返回的是用户邮箱地址，格式为 `urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress`。
+
+**注意**：使用 SAML2 协议需要确保【系统设置】-【系统配置】-【站点基本配置】中的访问站点 URL 配置正确。
 # 已通过测试的客户端列表
 通过 `CAS3.0`、`OAuth2.0`、`SAML2`、`OIDC` 协议对接成功的SSO客户端如下：
 
@@ -80,7 +82,7 @@
 | 天翼云            | SAML2    | [参考文档](#天翼云)           |
 | Rancher        | OIDC     | [参考文档](#Rancher)       |
 | 禅道             | OIDC     | [参考文档](#禅道)            |
-| AWS            |          | 待测试                    |
+| AWS            | SAML2    | [参考文档](#AWS)           |
 | Harbor         | OIDC     | [参考文档](#Harbor)        |
 | EMQX 企业版       | OIDC     | [参考文档](#EMQX)          |
 
@@ -580,3 +582,22 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
    * 首选认证方法：`client_secret_post`。
    * 备用方法：`RS256`。
    * JSON Web密钥：无。<br><br>
+## AWS
+单点登录协议：SAML2
+1. **配置 IAM Identity Center**：进入 IAM Identity Center 控制台，点击【设置】-【操作】-【更改身份源】如下所示：<br><br>
+   
+2. **更改身份源**：选择身份源为外部身份提供商，然后点击【下一步】，下如图所示：<br><br>
+   
+3. **外部身份提供商配置**：如下图所示：<br><br>
+   如图所示，请先保存**AWS access portal 登录 URL**和**AWS access portal 登录 URL**，另外还需要上传 idp SAML 元数据，IDP 的元数据文件可以访问 IDSphere 统一认证平台获取，地址为：`<IDSphere 统一认证平台访问地址>/api/v1/sso/saml/metadata`，将网页中的内容以 `xml` 格式保存到本地并上传，最后点击【下一步】。
+
+4. **更改确认**：在
+5. **站点注册**：登录到平台，点击【资产管理】-【站点管理】-【新增】将华为云站点信息注册到平台，配置如下所示：
+![image](https://github.com/user-attachments/assets/753ac9b6-0479-401a-9fb4-c991d8fdb77e)
+   * 站点名称：指定一个名称，便于用户区分。
+   * 登录地址：华为云的登录地址，与华为云身份提供商配置界面保持一致。
+   * SSO 认证：启用。
+   * 认证类型：选择 `SAML2`。
+   * 站点描述：描述信息。
+   * SP Metadata URL：填写 [华为云元数据访问地址](https://auth.huaweicloud.com/authui/saml/metadata.xml "华为云元数据访问地址") 相关信息，点击【获取】按钮自动从华为云元数据中加载 `SP EntityID` 和 `SP 证书` 相关信息。
+
