@@ -597,10 +597,10 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
 5. **站点注册**：登录到平台，点击【资产管理】-【站点管理】-【新增】将AWS云站点信息注册到平台，配置如下所示：
    ![image](https://github.com/user-attachments/assets/49999a02-0c4d-4145-af99-b8c0a417f5c7)
    * 站点名称：指定一个名称，便于用户区分。
-   * 登录地址：AWS云的登录地址，在第3步中获取的AWS access portal 登录 URL。
+   * 登录地址：AWS 云的登录地址，在`第3步`中获取的 AWS access portal 登录 URL。
    * SSO 认证：启用。
    * 认证类型：选择 `SAML2`。
    * 站点描述：描述信息。
-   * SP EntifyID：AWS服务提供商的实体ID，在第3步中获取的IAM Identity Center 发布者 URL。<br><br>
-   **注意**：表单默认SP 证书不能为空，此处可以输入空格进行站位。
+   * SP EntifyID：AWS 服务提供商的实体 ID，在`第3步`中获取的 IAM Identity Center 发布者 URL。<br><br>
+   **注意**：表单默认 SP 证书不能为空，此处可以输入空格进行站位。
 
