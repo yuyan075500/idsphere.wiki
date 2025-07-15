@@ -593,6 +593,7 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
    如图所示，请先保存**AWS access portal 登录 URL**和**AWS access portal 登录 URL**，另外还需要上传 idp SAML 元数据，IDP 的元数据文件可以访问 IDSphere 统一认证平台获取，地址为：`<IDSphere 统一认证平台访问地址>/api/v1/sso/saml/metadata`，将网页中的内容以 `xml` 格式保存到本地并上传，最后点击【下一步】。
 
 4. **更改确认**：在
+   <img width="1335" height="767" alt="1752549775953" src="https://github.com/user-attachments/assets/5e98e7d3-7d5f-4216-be9e-910ad97e8ea4" />
 5. **站点注册**：登录到平台，点击【资产管理】-【站点管理】-【新增】将华为云站点信息注册到平台，配置如下所示：
 ![image](https://github.com/user-attachments/assets/753ac9b6-0479-401a-9fb4-c991d8fdb77e)
    * 站点名称：指定一个名称，便于用户区分。
