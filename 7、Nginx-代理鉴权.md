@@ -29,17 +29,17 @@ server {
 	
 	location = /callback {
 
-        if ($arg_token = "") {
-            return 400 "Missing token";
+            if ($arg_token = "") {
+                return 400 "Missing token";
+            }
+    
+            # HTTPS 站点使用以下配置
+            #add_header Set-Cookie "auth_token=$arg_token; Path=/; Secure; HttpOnly; SameSite=None";
+    
+            # HTTP 站点使用以下配置，否则 Cookie 无法写入，会导致登录失败
+            add_header Set-Cookie "auth_token=$arg_token; Path=/; HttpOnly";
+            return 302 /;
         }
-    
-        # HTTPS 站点使用以下配置
-        #add_header Set-Cookie "auth_token=$arg_token; Path=/; Secure; HttpOnly; SameSite=None";
-    
-        # HTTP 站点使用以下配置，否则 Cookie 无法写入，会导致登录失败
-        add_header Set-Cookie "auth_token=$arg_token; Path=/; HttpOnly";
-        return 302 /;
-    }
 
 	# 认证失败后的处理
 	location @error401 {
