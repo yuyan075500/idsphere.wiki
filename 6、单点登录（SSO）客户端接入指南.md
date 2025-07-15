@@ -585,9 +585,9 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
 ## AWS
 单点登录协议：SAML2
 1. **配置 IAM Identity Center**：进入 IAM Identity Center 控制台，点击【设置】-【操作】-【更改身份源】如下所示：<br><br>
-   <img width="1868" height="616" alt="1752548968862" src="https://github.com/user-attachments/assets/8367c2d7-ba77-404a-8aa6-3b88db9b78bb" />
-2. **更改身份源**：选择身份源为外部身份提供商，然后点击【下一步】，下如图所示：<br><br>
    <img width="1853" height="884" alt="1752548968870" src="https://github.com/user-attachments/assets/959e784f-1a89-42c5-b5d5-6ef2a8862c84" />
+2. **更改身份源**：选择身份源为外部身份提供商，然后点击【下一步】，下如图所示：<br><br>
+   <img width="1868" height="616" alt="1752548968862" src="https://github.com/user-attachments/assets/3ae91cbc-9310-498b-94a6-593a9629f6da" />
 3. **外部身份提供商配置**：如下图所示：<br><br>
    <img width="1862" height="920" alt="1752548968879" src="https://github.com/user-attachments/assets/63920a89-e54e-49bb-a9e2-9efe0278a446" />
    如图所示，请先保存**AWS access portal 登录 URL**和**AWS access portal 登录 URL**，另外还需要上传 idp SAML 元数据，IDP 的元数据文件可以访问 IDSphere 统一认证平台获取，地址为：`<IDSphere 统一认证平台访问地址>/api/v1/sso/saml/metadata`，将网页中的内容以 `xml` 格式保存到本地并上传，最后点击【下一步】。
