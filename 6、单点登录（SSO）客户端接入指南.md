@@ -591,15 +591,16 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
 3. **外部身份提供商配置**：如下图所示：<br><br>
    ![image](https://github.com/user-attachments/assets/687ad652-bd10-4e71-8a7e-b84c82af6ac4)
    需要在此处上传 idp SAML 元数据，IDP 的元数据文件可以访问 IDSphere 统一认证平台获取，地址为：`<IDSphere 统一认证平台访问地址>/api/v1/sso/saml/metadata`，将网页中的内容以 `xml` 格式保存到本地并上传，最后点击【下一步】。<br><br>
-   **注意**：需要保存**AWS access portal 登录 URL**和**AWS access portal 登录 URL**。
+   **注意**：需要保存**AWS access portal 登录 URL**和**IAM Identity Center 发布者 URL**。
 4. **更改确认**：在
    输入 `ACCPET` 后点击【更改身份源】即可。
 5. **站点注册**：登录到平台，点击【资产管理】-【站点管理】-【新增】将AWS云站点信息注册到平台，配置如下所示：
    ![image](https://github.com/user-attachments/assets/49999a02-0c4d-4145-af99-b8c0a417f5c7)
    * 站点名称：指定一个名称，便于用户区分。
-   * 登录地址：华为云的登录地址，与华为云身份提供商配置界面保持一致。
+   * 登录地址：AWS云的登录地址，在第3步中获取的AWS access portal 登录 URL。
    * SSO 认证：启用。
    * 认证类型：选择 `SAML2`。
    * 站点描述：描述信息。
-   * SP Metadata URL：填写 [华为云元数据访问地址](https://auth.huaweicloud.com/authui/saml/metadata.xml "华为云元数据访问地址") 相关信息，点击【获取】按钮自动从华为云元数据中加载 `SP EntityID` 和 `SP 证书` 相关信息。
+   * SP EntifyID：AWS服务提供商的实体ID，在第3步中获取的IAM Identity Center 发布者 URL。
+   **注意**：表单默认SP 证书不能为空，此处可以输入空格进行站位。
 
