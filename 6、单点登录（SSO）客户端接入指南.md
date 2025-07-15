@@ -601,6 +601,6 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
    * SSO 认证：启用。
    * 认证类型：选择 `SAML2`。
    * 站点描述：描述信息。
-   * SP EntifyID：AWS服务提供商的实体ID，在第3步中获取的IAM Identity Center 发布者 URL。
+   * SP EntifyID：AWS服务提供商的实体ID，在第3步中获取的IAM Identity Center 发布者 URL。<br><br>
    **注意**：表单默认SP 证书不能为空，此处可以输入空格进行站位。
 
