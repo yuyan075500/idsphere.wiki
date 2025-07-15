@@ -1,13 +1,9 @@
 # 功能介绍
 IDSphere 统一认证平台支持 `Nginx` 代理的路径进行鉴权，针对像 Kibana Dashboard、Consul Server UI 等不需要登录就能访问的应用，可以确保其安全性。其前端使用 Nginx 作为代理，并通过 IDSphere 统一认证平台鉴权后认证才能访问到应用。<br><br>
-# 认证流程
-![image](https://github.com/user-attachments/assets/8b5c7f44-55df-4f30-8a5a-77818ee46bbd)
 # 认证规则
-假设有A、B、C三个客户端应用都配置使用 Nginx 进行代理鉴权，鉴权规则如下：
-* 如果用户从未登录 IDSphere 统一认证平台，当访问A、B、C三个客户端应用中的任何一个都将跳转至 IDSphere 统一认证平台登录界面。
-* 如果用户已经登录 IDSphere 统一认证平台，当访问A、B、C三个客户端应用中的任何一个都能直接访问应用。
-
-**注意**：Nginx 鉴权仅支持用户名密码登录。
+假设有 A、B、C 三个客户端应用，其它 A、B 都配置使用 Nginx 进行代理鉴权，C是使用的 CAS3.0、OAuth2 或 SAML2，鉴权规则如下：
+* 如果用户从未到 IDSphere 统一认证平台认证过，当访问 A、B、C 三个客户端应用中的任何一个都将跳转至 IDSphere 统一认证平台登录界面。
+* 如果用户已从 IDSphere 统一认证平台认证过，当访问 A、B、C 三个客户端应用中的任何一个都能直接跳转至应用。
 # 客户端配置
 ## Nginx 配置
 需要确保 `Nginx` 支持 `auth_request` 模块，可以使用命令 `nginx -V` 查看，具体配置如下：
