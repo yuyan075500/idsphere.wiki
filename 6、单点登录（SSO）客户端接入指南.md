@@ -595,7 +595,7 @@ Confluence 的配置文件与 Jira 一样，请参考 [Jira配置方法](#Jira) 
 4. **更改确认**：在
    输入 `ACCPET` 后点击【更改身份源】即可。
 5. **站点注册**：登录到平台，点击【资产管理】-【站点管理】-【新增】将AWS云站点信息注册到平台，配置如下所示：
-![image](https://github.com/user-attachments/assets/753ac9b6-0479-401a-9fb4-c991d8fdb77e)
+   ![image](https://github.com/user-attachments/assets/49999a02-0c4d-4145-af99-b8c0a417f5c7)
    * 站点名称：指定一个名称，便于用户区分。
    * 登录地址：华为云的登录地址，与华为云身份提供商配置界面保持一致。
    * SSO 认证：启用。
