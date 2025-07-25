@@ -139,12 +139,7 @@ metadata:
   namespace: default
   annotations:
     nginx.ingress.kubernetes.io/auth-url: <IDSphere 统一认证平台地址>/api/v1/sso/cookie/auth
-    nginx.ingress.kubernetes.io/server-snippet: |
-      error_page 401 500 = @login;
-      proxy_set_header Cookie $http_cookie;
-      location @login {
-        return 302 <IDSphere 统一认证平台地址>/login?nginx_redirect_uri=$scheme://$host/callback;
-      }
+    nginx.ingress.kubernetes.io/auth-signin: "<IDSphere 统一认证平台地址>/login?nginx_redirect_uri=$scheme://$host/callback"
 spec:
   ingressClassName: nginx
   tls: []
@@ -160,6 +155,7 @@ spec:
                 port:
                   number: 80
 ```
+**注意**：`nginx_redirect_uri` 为应用的回调地址的接口（参考第3步配置的接口地址），请注意更改。
 3. 实现回调接口
 ```yaml
 kind: Ingress
