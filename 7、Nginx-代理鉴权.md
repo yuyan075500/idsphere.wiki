@@ -181,7 +181,7 @@ spec:
 **注意**：实现回调接口的域名和客户端应用的域名必须保持一致，万不可以写在一个 Ingress 配置清单文件中，否则会导致无限循环。
 # 站点配置
 登录到平台，点击【资产管理】-【站点管理】-【新增】，配置如下所示：
-[image](https://github.com/user-attachments/assets/1b2f5aff-2056-4571-92d3-1dcfeab100d7)
+![image](https://github.com/user-attachments/assets/1b2f5aff-2056-4571-92d3-1dcfeab100d7)
 * 站点名称：指定一个名称，便于用户区分。
 * 登录地址：Nginx 站点的访问地址。
 * SSO 认证：启用。
